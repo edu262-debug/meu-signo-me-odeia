@@ -18,5 +18,6 @@
   "modelo": "claude-sonnet-5-5",
   "usuario_github": "edu262-debug",
   "repositorio_github": "meu-signo-me-odeia",
-  "branch": "main"
+  "branch": "main",
+  "caminho_no_repo": "instagram-automatico/repo"
 }
