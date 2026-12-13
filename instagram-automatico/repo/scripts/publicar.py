@@ -23,9 +23,11 @@ ESPERA_MAXIMA = 60  # segundos aguardando o container ficar pronto
 
 
 def url_publica(config: dict, arquivo: str) -> str:
+    prefixo = config.get("caminho_no_repo", "").strip("/")
+    caminho = f"{prefixo}/{arquivo}" if prefixo else arquivo
     return (
         f"https://raw.githubusercontent.com/{config['usuario_github']}"
-        f"/{config['repositorio_github']}/{config['branch']}/{arquivo}"
+        f"/{config['repositorio_github']}/{config['branch']}/{caminho}"
     )
 
 
