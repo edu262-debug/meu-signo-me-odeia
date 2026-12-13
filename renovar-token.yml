@@ -1,0 +1,60 @@
+name: Renovar o token do Instagram
+
+# O token de longa duracao do Instagram vale 60 dias. Sem renovar, a
+# publicacao para de funcionar sem aviso. Isto roda todo dia 5, bem antes.
+on:
+  schedule:
+    - cron: "41 7 5 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pedir um token novo
+        id: trocar
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          FB_APP_ID: ${{ secrets.FB_APP_ID }}
+          FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+        run: |
+          resposta=$(curl -sS -G "https://graph.facebook.com/v21.0/oauth/access_token" \
+            --data-urlencode "grant_type=fb_exchange_token" \
+            --data-urlencode "client_id=$FB_APP_ID" \
+            --data-urlencode "client_secret=$FB_APP_SECRET" \
+            --data-urlencode "fb_exchange_token=$IG_ACCESS_TOKEN")
+          novo=$(echo "$resposta" | python3 -c "import sys,json; print(json.load(sys.stdin).get('access_token',''))")
+          if [ -z "$novo" ]; then
+            echo "falhou=1" >> "$GITHUB_OUTPUT"
+            echo "A troca nao devolveu token."
+            exit 0
+          fi
+          echo "::add-mask::$novo"
+          echo "novo=$novo" >> "$GITHUB_OUTPUT"
+          echo "falhou=0" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar o token novo
+        if: steps.trocar.outputs.falhou == '0' && env.GH_PAT != ''
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GH_TOKEN: ${{ secrets.GH_PAT }}
+        run: |
+          gh secret set IG_ACCESS_TOKEN \
+            --repo "${{ github.repository }}" \
+            --body "${{ steps.trocar.outputs.novo }}"
+          echo "Token renovado e guardado."
+
+      - name: Abrir aviso se nao deu
+        if: steps.trocar.outputs.falhou == '1' || env.GH_PAT == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+        run: |
+          gh issue create \
+            --repo "${{ github.repository }}" \
+            --title "Renovar o token do Instagram na mao" \
+            --body "A renovacao automatica nao rodou. Ou a troca falhou, ou o secret GH_PAT nao esta configurado. Gere um token novo no Facebook Developers e atualize o secret IG_ACCESS_TOKEN. Sem isso a publicacao para em ate 60 dias."
