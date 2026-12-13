@@ -1,0 +1,43 @@
+name: Abastecer a fila
+
+on:
+  schedule:
+    - cron: "23 8 * * 6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  abastecer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: instagram-automatico/repo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: |
+          pip install anthropic requests playwright pyswisseph
+          playwright install --with-deps chromium
+
+      - name: Gerar as frases
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/gerar_frases.py
+
+      - name: Gerar os cards
+        run: python scripts/gerar_cards.py
+
+      - name: Guardar no repositorio
+        run: |
+          git config user.name "robo do decano"
+          git config user.email "actions@github.com"
+          git add fila.json cards/
+          git diff --staged --quiet || git commit -m "fila abastecida"
+          git push
