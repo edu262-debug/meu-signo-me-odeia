@@ -1,0 +1,56 @@
+[
+  {
+    "tema": "Relacionamento",
+    "signo": "Escorpião",
+    "frase": "Já perdoou. Mas tem um {print de 2021} guardado.",
+    "legenda": "Ele não guarda rancor. Ele guarda arquivo. Veja o seu mapa inteiro no Decano.",
+    "arquivo": "cards/001-relacionamento-escorpiao.png",
+    "quando": "2026-12-13T19:10:00-03:00",
+    "publicado": false
+  },
+  {
+    "tema": "Relacionamento",
+    "signo": "Gêmeos",
+    "frase": "Sumiu quatro dias e voltou com {oi, sumida}.",
+    "legenda": "Alguém aí reconheceu o próprio. O mapa completo está no Decano.",
+    "arquivo": "cards/002-relacionamento-gemeos.png",
+    "quando": "2026-12-14T19:10:00-03:00",
+    "publicado": false
+  },
+  {
+    "tema": "Amizade",
+    "signo": "Aquário",
+    "frase": "Visualizou em março. Respondeu em julho. {Achou que foi ontem}.",
+    "legenda": "O tempo passa diferente pra ele. Descubra o resto no Decano.",
+    "arquivo": "cards/003-amizade-aquario.png",
+    "quando": "2026-12-16T19:10:00-03:00",
+    "publicado": false
+  },
+  {
+    "tema": "Trabalho",
+    "signo": "Leão",
+    "frase": "Fez 10% do projeto e {80% da apresentação}.",
+    "legenda": "E ainda agradeceu a equipe no final. Mapa completo no Decano.",
+    "arquivo": "cards/004-trabalho-leao.png",
+    "quando": "2026-12-18T19:10:00-03:00",
+    "publicado": false
+  },
+  {
+    "tema": "Trabalho",
+    "signo": "Capricórnio",
+    "frase": "Entrou de férias e já marcou a reunião de {alinhamento do retorno}.",
+    "legenda": "Descansar também é uma entrega. Veja o seu mapa no Decano.",
+    "arquivo": "cards/005-trabalho-capricornio.png",
+    "quando": "2026-12-20T19:10:00-03:00",
+    "publicado": false
+  },
+  {
+    "tema": "Dinheiro",
+    "signo": "Peixes",
+    "frase": "Não olha o saldo há 11 dias. Diz que é {espiritualidade}.",
+    "legenda": "O extrato existe, ele é que não. Mapa completo no Decano.",
+    "arquivo": "cards/006-dinheiro-peixes.png",
+    "quando": "2026-12-21T19:10:00-03:00",
+    "publicado": false
+  }
+]

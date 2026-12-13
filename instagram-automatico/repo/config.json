@@ -1,0 +1,22 @@
+{
+  "conta": "Meu signo me odeia",
+  "fuso": "America/Sao_Paulo",
+  "dias_de_post": [
+    "seg",
+    "qua",
+    "sex",
+    "dom"
+  ],
+  "hora_local": "19:10",
+  "temas": [
+    "Relacionamento",
+    "Trabalho",
+    "Dinheiro",
+    "Amizade"
+  ],
+  "fila_minima": 8,
+  "modelo": "claude-sonnet-5-5",
+  "usuario_github": "edu262-debug",
+  "repositorio_github": "meu-signo-me-odeia",
+  "branch": "main"
+}
