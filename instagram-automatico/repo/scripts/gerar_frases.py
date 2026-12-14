@@ -6,7 +6,8 @@ Um carrossel leva um tema e os doze signos falando dele, montado em capa,
 um slide por signo e um slide de chamada. Um card solto leva um signo so.
 Tudo ancorado no ceu, e tudo passa pelo filtro de tom.
 
-Precisa de ANTHROPIC_API_KEY no ambiente.
+Precisa de ANTHROPIC_API_KEY no ambiente, mas so quando a fila esta abaixo
+do minimo e precisa de frases novas.
 """
 
 import json
@@ -126,15 +127,16 @@ def semana_de(data) -> tuple:
 
 def main() -> None:
     config = ler_config()
-    chave = os.environ.get("ANTHROPIC_API_KEY")
-    if not chave:
-        sys.exit("Falta ANTHROPIC_API_KEY no ambiente.")
-
     fila = ler_fila()
     faltam = config["fila_minima"] - len(pendentes(fila))
     if faltam <= 0:
         print(f"Fila com {len(pendentes(fila))} itens pendentes. Nada a fazer.")
         return
+
+    # So exige a chave quando a fila de fato precisa de frases novas.
+    chave = os.environ.get("ANTHROPIC_API_KEY")
+    if not chave:
+        sys.exit("Fila abaixo do minimo e falta ANTHROPIC_API_KEY no ambiente.")
 
     vagas = proximas_vagas(config, faltam, ultimo_horario(fila, config))
     editorial = EDITORIAL.read_text(encoding="utf-8")
