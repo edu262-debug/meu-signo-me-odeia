@@ -6,7 +6,9 @@
     "legenda": "Ele não guarda rancor. Ele guarda arquivo. Veja o seu mapa inteiro no Decano.",
     "arquivo": "cards/001-relacionamento-escorpiao.png",
     "quando": "2026-12-13T19:10:00-03:00",
-    "publicado": false
+    "publicado": true,
+    "resultado": "17981588435935101",
+    "publicado_em": "2026-12-14T14:10:41.954699-03:00"
   },
   {
     "tema": "Relacionamento",
