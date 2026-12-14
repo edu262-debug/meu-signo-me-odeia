@@ -135,8 +135,41 @@ def resumo(dia: date) -> str:
     return " · ".join(partes)
 
 
+def resumo_semana(inicio: date) -> str:
+    """O ceu que vale a semana inteira, para conteudo lido ao longo dela.
+
+    Entram so fenomenos lentos: planetas retrogrados, mudancas de signo e as
+    fases exatas. A Lua do dia fica de fora de proposito — ela muda a cada dois
+    ou tres dias e envelheceria o post no meio da semana.
+    """
+    meio = datetime(inicio.year, inicio.month, inicio.day, 12, tzinfo=timezone.utc)
+    sol, _ = posicao(swe.SUN, meio)
+    partes = [f"Sol em {signo(sol)}"]
+
+    retro = retrogrados(meio)
+    if retro:
+        partes.append("; ".join(retro))
+
+    eventos = []
+    for i in range(7):
+        dia = inicio + timedelta(days=i)
+        for e in eventos_do_dia(dia):
+            # Ingresso da Lua muda a cada dois ou tres dias: fica fora do
+            # resumo semanal. As fases exatas ficam, sao marcos da semana.
+            if e.startswith("Lua entra em"):
+                continue
+            eventos.append(f"{dia:%d/%m}: {e}")
+    if eventos:
+        partes.append("na semana — " + "; ".join(eventos))
+    else:
+        partes.append("semana sem ingressos nem mudancas de direcao")
+
+    return " · ".join(partes)
+
+
 def main() -> None:
     inicio = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
+    print(f"SEMANA  {resumo_semana(inicio)}\n")
     for i in range(7):
         dia = inicio + timedelta(days=i)
         print(f"{dia:%d/%m %a}  {resumo(dia)}")
