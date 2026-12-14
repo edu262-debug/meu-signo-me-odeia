@@ -32,10 +32,18 @@ slides: capa com o tema e o gancho, um slide por signo e um slide de chamada
 para o Decano. Um signo por slide é o que faz a pessoa mandar o próprio para
 o story. O Instagram aceita no máximo dez imagens por carrossel.
 
-Cada frase ocupa um slide inteiro, então pode ir até 90 caracteres. Todas
-falam do mesmo tema; o céu da semana entra na capa e, onde render, em uma ou
-duas frases dos signos que ele mais toca. Não force astrologia nos outros.
-Nada de "hoje" nem de Lua do dia: o post é lido ao longo da semana inteira.
+Cada frase ocupa um slide inteiro, então pode ir até 90 caracteres. **Toda
+frase do carrossel é uma dica da semana, não uma cena.** Ela diz o que fazer
+(ou não fazer) naquela semana, com a alfinetada no fecho, e usa o céu da
+semana sempre que ele combinar com o signo ("Lua cheia em Libra:", "Sol
+entra em Capricórnio:"). Quando o céu não combinar, a dica ainda é uma ordem
+com cara de piada sobre o tema. Nada de "hoje" nem de Lua do dia: o post é
+lido ao longo da semana inteira.
+
+Exemplo, tema Trabalho, semana de 28/12: "Lua cheia em Libra: decida sem
+pedir opinião a 6 pessoas. A {sua} já basta." Compare com a cena que
+reprovamos: "Pediu opinião pra 6 pessoas. Fez do jeito que já ia fazer." —
+engraçada, mas não orienta nada.
 
 **Card solto** (sexta) é um signo só, no formato de dica descrito abaixo.
 Serve para intercalar e para reagir ao que está no céu naquele dia.
@@ -76,8 +84,9 @@ sempre muda de signo a cada dois ou três dias.
 
 - No máximo 90 caracteres. Duas sentenças curtas batem uma longa.
 - Não escreva o nome do signo na frase: ele já está grande no card.
-- Terceira pessoa na maioria das frases ("sumiu", "entrou", "já perdoou"), que
-  é o modo que faz a pessoa marcar o amigo. Segunda pessoa só às vezes.
+- Nos carrosséis e nas dicas, fale com quem lê no imperativo ("decida", "responda",
+  "não mande"), sem escrever o nome do signo. Nos cards soltos de cena, a terceira
+  pessoa ("sumiu", "entrou") faz a pessoa marcar o amigo.
 - Marque em chaves o trecho que recebe o destaque em ouro, sempre no fecho da
   piada: `Diz que é {espiritualidade}`. Uma marcação por frase.
 - Sem emoji. Sem hashtag dentro da frase. Sem reticências.
@@ -107,6 +116,9 @@ O mesmo tom, agora no formato de dica da semana, que é o que se publica:
 - Lua nova em Capricórnio. Faça a meta do ano. E depois {faça a de verdade}.
 
 ## Exemplos reprovados, e por quê
+
+- Cena sem dica, nos carrosséis: "Fez 10% do projeto e 80% da apresentação."
+  A alfinetada funciona, mas a conta pede orientação para a semana.
 
 - "Você não é complicado. Você só responde quando está entediado." — correta e
   sem graça: conclui em vez de desabar, e não tem número nem fala.
