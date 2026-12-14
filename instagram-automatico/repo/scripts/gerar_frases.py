@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Abastece a fila com as dicas da proxima semana.
+Abastece a fila com os proximos posts: carrosseis tematicos e cards soltos.
 
-Para cada data de publicacao, calcula o ceu daquele dia (Lua, fase,
-retrogrados, ingressos) e pede uma frase ancorada nele. Passa tudo pelo
-filtro de tom e descarta o que nao esta no registro da conta.
+Um carrossel leva um tema e os doze signos falando dele, montado em capa,
+um slide por signo e um slide de chamada. Um card solto leva um signo so.
+Tudo ancorado no ceu, e tudo passa pelo filtro de tom.
 
 Precisa de ANTHROPIC_API_KEY no ambiente.
 """
@@ -14,19 +14,18 @@ import os
 import random
 import re
 import sys
-from datetime import date, datetime
+from datetime import datetime
 
 import anthropic
 
-from ceu import resumo
+from ceu import resumo, resumo_semana
 from comum import (
     EDITORIAL,
-    agora,
     gravar_fila,
     ler_config,
     ler_fila,
     pendentes,
-    proximos_horarios,
+    proximas_vagas,
     slug,
     ultimo_horario,
 )
@@ -37,78 +36,92 @@ SIGNOS = [
     "Escorpião", "Sagitário", "Capricórnio", "Aquário", "Peixes",
 ]
 
-TENTATIVAS = 3
 DIA_PT = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+TENTATIVAS = 3
 
 
-def montar_pedidos(config: dict, datas: list[datetime],
-                   signos_recentes: list[str]) -> list[dict]:
-    """Um pedido por data: tema, signo e o ceu daquele dia."""
-    # Nao repete signo dentro da semana nem logo depois da semana passada.
-    disponiveis = [s for s in SIGNOS if s not in signos_recentes[-6:]] or SIGNOS[:]
-    random.shuffle(disponiveis)
-
-    pedidos = []
-    for i, data in enumerate(datas):
-        dia = data.date()
-        pedidos.append(
-            {
-                "quando": data,
-                "data_br": f"{dia:%d/%m}",
-                "dia_semana": DIA_PT[data.weekday()],
-                "ceu": resumo(dia),
-                "tema": config["temas"][i % len(config["temas"])],
-                "signo": disponiveis[i % len(disponiveis)],
-            }
-        )
-    return pedidos
-
-
-def pedir(cliente, modelo: str, editorial: str, pedidos: list[dict],
-          evitar: list[str]) -> list[dict]:
-    blocos = []
-    for p in pedidos:
-        blocos.append(
-            f"- {p['data_br']} ({p['dia_semana']}) | tema: {p['tema']} | "
-            f"signo do card: {p['signo']}\n  céu desse dia: {p['ceu']}"
-        )
-    lista = "\n".join(blocos)
-
-    evitar_txt = ""
-    if evitar:
-        amostra = "\n".join(f"- {f}" for f in evitar[-25:])
-        evitar_txt = (
-            "\n\nJa foram publicadas ou estao na fila. Nao repita a ideia, a "
-            f"estrutura nem a abertura destas:\n{amostra}"
-        )
-
-    prompt = f"""{editorial}
-
-Escreva a dica de cada dia abaixo. Use o céu informado para aquele dia como
-gancho — é ele que torna a frase daquela semana e não de qualquer semana.
-A frase fala com quem é do signo do card, sem escrever o nome do signo.
-
-{lista}{evitar_txt}
-
-Devolva SO um array JSON, sem texto em volta, na mesma ordem da lista:
-[{{"data": "DD/MM", "tema": "...", "signo": "...", "frase": "...", "legenda": "..."}}]
-
-A frase leva uma marcacao em chaves no fecho. A legenda e uma linha curta
-para o post, que nao repete a frase, com uma chamada curta para o Decano."""
-
+def pedir(cliente, modelo: str, prompt: str) -> list | dict | None:
     resposta = cliente.messages.create(
-        model=modelo,
-        max_tokens=3000,
-        messages=[{"role": "user", "content": prompt}],
+        model=modelo, max_tokens=4000, messages=[{"role": "user", "content": prompt}]
     )
     texto = resposta.content[0].text.strip()
-    bloco = re.search(r"\[.*\]", texto, re.S)
+    bloco = re.search(r"[\[{].*[\]}]", texto, re.S)
     if not bloco:
-        return []
+        return None
     try:
         return json.loads(bloco.group(0))
     except json.JSONDecodeError:
-        return []
+        return None
+
+
+def pedir_carrossel(cliente, modelo: str, editorial: str, tema: str,
+                    ceu: str, evitar: list[str]) -> dict | None:
+    evitar_txt = ""
+    if evitar:
+        evitar_txt = "\n\nNao repita a ideia nem a abertura destas, ja publicadas:\n" + \
+                     "\n".join(f"- {f}" for f in evitar[-20:])
+
+    prompt = f"""{editorial}
+
+Monte um carrossel sobre **{tema}**, com os doze signos.
+
+O céu DESTA SEMANA (vale de segunda a domingo): {ceu}
+Use esse céu como gancho da capa e, onde render, em uma ou duas frases dos
+signos mais tocados por ele. Os outros ficam no tema, sem forçar astrologia.
+Nada de "hoje" nem de Lua do dia: o post é lido ao longo da semana inteira.{evitar_txt}
+
+Devolva SO um objeto JSON:
+{{"gancho": "...", "legenda": "...", "frases": {{"Áries": "...", "Touro": "...", ...}}}}
+
+- gancho: uma linha curta para a capa, no tom da conta, sem marcação em chaves.
+- frases: uma por signo, os doze, cada uma com uma marcação {{em chaves}} no fecho.
+  Cada uma ocupa um slide inteiro, então pode ir até 90 caracteres.
+- legenda: uma linha para o post, que não repete nenhuma frase, com chamada
+  curta para o Decano."""
+    return pedir(cliente, modelo, prompt)
+
+
+def pedir_unicos(cliente, modelo: str, editorial: str,
+                 pedidos: list[dict], evitar: list[str]) -> list | None:
+    blocos = "\n".join(
+        f"- {p['data_br']} ({p['dia_semana']}) | tema: {p['tema']} | signo: {p['signo']}\n"
+        f"  céu desse dia: {p['ceu']}"
+        for p in pedidos
+    )
+    evitar_txt = ""
+    if evitar:
+        evitar_txt = "\n\nNao repita a ideia nem a abertura destas:\n" + \
+                     "\n".join(f"- {f}" for f in evitar[-20:])
+
+    prompt = f"""{editorial}
+
+Escreva a dica de cada dia abaixo, usando o céu informado como gancho.
+A frase fala com quem é do signo do card, sem escrever o nome do signo.
+
+{blocos}{evitar_txt}
+
+Devolva SO um array JSON, na mesma ordem:
+[{{"data": "DD/MM", "frase": "...", "legenda": "..."}}]"""
+    return pedir(cliente, modelo, prompt)
+
+
+def montar_slides(frases: dict, signos: list[str]) -> list[dict]:
+    """Capa, um slide por signo e a chamada. Um signo por slide e o que
+    faz a pessoa mandar o proprio para o story."""
+    slides = [{"tipo": "capa"}]
+    for signo in signos:
+        slides.append({"tipo": "signo", "signo": signo, "frase": frases[signo].strip()})
+    slides.append({"tipo": "chamada"})
+    return slides
+
+
+def semana_de(data) -> tuple:
+    """(segunda, domingo 23:59) da semana da data."""
+    from datetime import timedelta
+    segunda = data - timedelta(days=data.weekday())
+    segunda = segunda.replace(hour=0, minute=0, second=0, microsecond=0)
+    fim = segunda + timedelta(days=6, hours=23, minutes=59)
+    return segunda, fim
 
 
 def main() -> None:
@@ -118,74 +131,133 @@ def main() -> None:
         sys.exit("Falta ANTHROPIC_API_KEY no ambiente.")
 
     fila = ler_fila()
-    por_agendar = config["fila_minima"] - len(pendentes(fila))
-    if por_agendar <= 0:
+    faltam = config["fila_minima"] - len(pendentes(fila))
+    if faltam <= 0:
         print(f"Fila com {len(pendentes(fila))} itens pendentes. Nada a fazer.")
         return
 
-    datas = proximos_horarios(config, por_agendar, ultimo_horario(fila, config))
+    vagas = proximas_vagas(config, faltam, ultimo_horario(fila, config))
     editorial = EDITORIAL.read_text(encoding="utf-8")
     cliente = anthropic.Anthropic(api_key=chave)
 
-    ja_usados = [i["frase"] for i in fila]
-    signos_recentes = [i.get("signo", "") for i in fila]
-    aberturas = [abertura(f) for f in ja_usados[-20:]]
+    ja_usados = []
+    for i in fila:
+        if i.get("slides"):
+            ja_usados += [s["frase"] for s in i["slides"] if s.get("frase")]
+        elif i.get("frase"):
+            ja_usados.append(i["frase"])
 
-    pedidos = montar_pedidos(config, datas, signos_recentes)
-    print("Céu da semana:")
-    for p in pedidos:
-        print(f"  {p['data_br']} {p['dia_semana']:<8} {p['ceu']}")
-    print()
+    # Nao repete o tema do carrossel mais recente.
+    temas_recentes = [i["tema"] for i in fila if i.get("slides")][-2:]
+    disponiveis = [t for t in config["temas"] if t not in temas_recentes] or config["temas"]
 
-    aprovadas: list[dict] = []
-    pendentes_pedidos = pedidos[:]
+    novos = []
+    proximo = len(fila) + 1
+    # Um tema por semana, atravessando as duas vagas de carrossel: a primeira
+    # leva Aries a Virgem, a segunda leva Libra a Peixes.
+    por_semana: dict = {}
 
-    for tentativa in range(1, TENTATIVAS + 1):
-        if not pendentes_pedidos:
-            break
-        lote = pedir(cliente, config["modelo"], editorial, pendentes_pedidos,
-                     ja_usados + [a["frase"] for a in aprovadas])
-        if not lote:
-            print(f"Tentativa {tentativa}: resposta vazia ou ilegivel.")
-            continue
+    for data, tipo in vagas:
+        segunda, fim_semana = semana_de(data)
 
-        sobraram = []
-        for pedido, item in zip(pendentes_pedidos, lote):
-            frase = (item.get("frase") or "").strip()
-            motivo = reprovar(frase, aberturas)
-            if motivo:
-                print(f"  reprovada ({pedido['data_br']}): {frase[:55]!r} — {motivo}")
-                sobraram.append(pedido)
+        if tipo == "carrossel":
+            chave = segunda.date()
+            if chave not in por_semana:
+                tema = disponiveis[len(por_semana) % len(disponiveis)]
+                ceu = resumo_semana(segunda.date())
+                dados = None
+                for tentativa in range(1, TENTATIVAS + 1):
+                    bruto = pedir_carrossel(cliente, config["modelo"], editorial,
+                                            tema, ceu, ja_usados)
+                    if not bruto or "frases" not in bruto:
+                        print(f"  {tema}: resposta ilegivel (tentativa {tentativa})")
+                        continue
+                    frases = bruto["frases"]
+                    falta = [x for x in SIGNOS if x not in frases]
+                    if falta:
+                        print(f"  {tema}: faltaram {', '.join(falta)}")
+                        continue
+                    ruins = [(x, reprovar(frases[x])) for x in SIGNOS if reprovar(frases[x])]
+                    if ruins:
+                        for x, motivo in ruins[:4]:
+                            print(f"  reprovada {x}: {motivo}")
+                        continue
+                    dados = bruto
+                    break
+                if not dados:
+                    print(f"  {tema}: desisti apos {TENTATIVAS} tentativas.")
+                    continue
+                por_semana[chave] = {"tema": tema, "ceu": ceu,
+                                     "frases": dados["frases"], "parte": 0,
+                                     "gancho": dados.get("gancho", "").strip(),
+                                     "legenda": dados.get("legenda", "").strip()}
+                ja_usados += list(dados["frases"].values())
+
+            lote = por_semana[chave]
+            if lote["parte"] >= 2:
                 continue
-            aprovadas.append(
-                {
-                    "tema": pedido["tema"],
-                    "signo": pedido["signo"],
-                    "frase": frase,
-                    "legenda": (item.get("legenda") or "").strip(),
-                    "ceu": pedido["ceu"],
-                    "quando": pedido["quando"].isoformat(),
+            metade = SIGNOS[:6] if lote["parte"] == 0 else SIGNOS[6:]
+            parte = lote["parte"] + 1
+            lote["parte"] = parte
+
+            slides = montar_slides(lote["frases"], metade)
+            gancho = lote["gancho"] if parte == 1 else f"{lote['gancho']} · parte 2"
+            novos.append({
+                "tipo": "carrossel", "tema": lote["tema"], "parte": parte,
+                "gancho": gancho, "legenda": lote["legenda"], "ceu": lote["ceu"],
+                "quando": data.isoformat(), "valido_ate": fim_semana.isoformat(),
+                "slides": slides,
+                "arquivos": [f"cards/{proximo:03d}-{slug(lote['tema'])}-p{parte}-{n:02d}.png"
+                             for n in range(1, len(slides) + 1)],
+                "publicado": False,
+            })
+            proximo += 1
+            print(f"  {data:%d/%m} carrossel {lote['tema']} parte {parte}: "
+                  f"{metade[0]} a {metade[-1]}")
+
+        else:
+            tema = random.choice(config["temas"])
+            signo = random.choice(SIGNOS)
+            ceu = resumo(data.date())
+            pedido = [{
+                "data_br": f"{data:%d/%m}", "dia_semana": DIA_PT[data.weekday()],
+                "tema": tema, "signo": signo, "ceu": ceu,
+            }]
+            item = None
+            for tentativa in range(1, TENTATIVAS + 1):
+                bruto = pedir_unicos(cliente, config["modelo"], editorial, pedido, ja_usados)
+                if not bruto:
+                    continue
+                frase = (bruto[0].get("frase") or "").strip()
+                motivo = reprovar(frase, [abertura(f) for f in ja_usados[-10:]])
+                if motivo:
+                    print(f"  reprovada ({signo}): {motivo}")
+                    continue
+                item = {
+                    "tipo": "unico", "tema": tema, "signo": signo, "frase": frase,
+                    "legenda": (bruto[0].get("legenda") or "").strip(),
+                    "ceu": ceu, "quando": data.isoformat(),
+                    # Card solto fala do dia: vale so ate o fim daquele dia.
+                    "valido_ate": data.replace(hour=23, minute=59).isoformat(),
+                    "arquivo": f"cards/{proximo:03d}-{slug(tema)}-{slug(signo)}.png",
+                    "publicado": False,
                 }
-            )
-            aberturas.append(abertura(frase))
+                ja_usados.append(frase)
+                break
+            if not item:
+                print(f"  {data:%d/%m}: nenhuma frase passou no filtro.")
+                continue
+            novos.append(item)
+            proximo += 1
+            print(f"  {data:%d/%m} card de {signo} / {tema}")
 
-        pendentes_pedidos = sobraram
-        print(f"Tentativa {tentativa}: {len(aprovadas)}/{len(pedidos)} aprovadas.")
+    if not novos:
+        sys.exit("Nada foi aprovado. Fila intacta.")
 
-    if not aprovadas:
-        sys.exit("Nenhuma frase passou no filtro. Fila intacta.")
-
-    aprovadas.sort(key=lambda a: a["quando"])
-    inicio = len(fila) + 1
-    for i, item in enumerate(aprovadas, start=inicio):
-        item["arquivo"] = f"cards/{i:03d}-{slug(item['tema'])}-{slug(item['signo'])}.png"
-        item["publicado"] = False
-        fila.append(item)
-
+    fila += novos
     gravar_fila(fila)
-    print(f"\n{len(aprovadas)} dicas na fila.")
-    print(f"Primeira: {datetime.fromisoformat(aprovadas[0]['quando']):%d/%m %H:%M}")
-    print(f"Ultima:   {datetime.fromisoformat(aprovadas[-1]['quando']):%d/%m %H:%M}")
+    print(f"\n{len(novos)} posts novos na fila.")
+    print(f"Proximo: {datetime.fromisoformat(novos[0]['quando']):%d/%m %H:%M}")
 
 
 if __name__ == "__main__":
