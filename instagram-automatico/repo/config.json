@@ -1,12 +1,6 @@
 {
   "conta": "Meu signo me odeia",
   "fuso": "America/Sao_Paulo",
-  "dias_de_post": [
-    "seg",
-    "qua",
-    "sex",
-    "dom"
-  ],
   "hora_local": "19:10",
   "temas": [
     "Relacionamento",
@@ -14,10 +8,15 @@
     "Dinheiro",
     "Amizade"
   ],
-  "fila_minima": 8,
+  "fila_minima": 4,
   "modelo": "claude-sonnet-5-5",
   "usuario_github": "edu262-debug",
   "repositorio_github": "meu-signo-me-odeia",
   "branch": "main",
-  "caminho_no_repo": "instagram-automatico/repo"
+  "caminho_no_repo": "instagram-automatico/repo",
+  "grade": [
+    { "dia": "qua", "tipo": "carrossel" },
+    { "dia": "sex", "tipo": "unico" },
+    { "dia": "dom", "tipo": "carrossel" }
+  ]
 }
