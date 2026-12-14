@@ -51,6 +51,10 @@ SIGNOS = {
 
 ORDEM = list(SIGNOS)
 
+# Mude este texto quando o desenho dos cards mudar: na proxima execucao, todos
+# os cards ainda nao publicados sao redesenhados, mesmo que o PNG ja exista.
+VERSAO_LAYOUT = "2-data-no-selo"
+
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 DIAS_ABREV = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 
@@ -276,6 +280,12 @@ def main() -> None:
         print("Nada pendente na fila.")
         return
 
+    marcador = RAIZ / "cards" / ".layout"
+    atual = marcador.read_text().strip() if marcador.exists() else ""
+    refazer = atual != VERSAO_LAYOUT
+    if refazer:
+        print(f"Layout novo ({VERSAO_LAYOUT}): redesenhando os cards pendentes.")
+
     feitos = 0
     with sync_playwright() as p:
         navegador = p.chromium.launch()
@@ -305,7 +315,7 @@ def main() -> None:
 
                 for n, (slide, arquivo) in enumerate(zip(item["slides"], item["arquivos"]), 1):
                     caminho = RAIZ / arquivo
-                    if caminho.exists():
+                    if caminho.exists() and not refazer:
                         continue
                     if slide["tipo"] == "capa":
                         html_de = lambda c, g=item.get("gancho", ""): html_capa(tema, g, c, data)
@@ -322,7 +332,7 @@ def main() -> None:
                     feitos += 1
             else:
                 caminho = RAIZ / item["arquivo"]
-                if caminho.exists():
+                if caminho.exists() and not refazer:
                     continue
                 html_de = lambda c, i=item: html_unico(tema_selo, i["signo"], i["frase"], c)
                 usado = desenhar(pagina, html_de, corpo_para(item["frase"], 94, 72), caminho)
@@ -331,6 +341,8 @@ def main() -> None:
 
         navegador.close()
 
+    marcador.parent.mkdir(parents=True, exist_ok=True)
+    marcador.write_text(VERSAO_LAYOUT + "\n")
     print(f"\n{feitos} imagens geradas." if feitos else "\nTudo ja estava desenhado.")
 
 
