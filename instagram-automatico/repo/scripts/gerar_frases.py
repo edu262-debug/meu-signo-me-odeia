@@ -3,11 +3,10 @@
 Abastece a fila com os proximos posts: carrosseis tematicos e cards soltos.
 
 Um carrossel leva um tema e os doze signos falando dele, montado em capa,
-um slide por signo e um slide de chamada. Um card solto leva um signo so.
-Tudo ancorado no ceu, e tudo passa pelo filtro de tom.
+seis slides de dois signos e um slide de chamada. Um card solto leva um
+signo so. Tudo ancorado no ceu do dia, e tudo passa pelo filtro de tom.
 
-Precisa de ANTHROPIC_API_KEY no ambiente, mas so quando a fila esta abaixo
-do minimo e precisa de frases novas.
+Precisa de ANTHROPIC_API_KEY no ambiente.
 """
 
 import json
@@ -67,9 +66,12 @@ def pedir_carrossel(cliente, modelo: str, editorial: str, tema: str,
 Monte um carrossel sobre **{tema}**, com os doze signos.
 
 O céu DESTA SEMANA (vale de segunda a domingo): {ceu}
-Use esse céu como gancho da capa e, onde render, em uma ou duas frases dos
-signos mais tocados por ele. Os outros ficam no tema, sem forçar astrologia.
-Nada de "hoje" nem de Lua do dia: o post é lido ao longo da semana inteira.{evitar_txt}
+Cada frase é uma DICA DA SEMANA para o signo: diz o que fazer ou não fazer
+nesta semana, com a alfinetada no fecho. Use o céu como gancho sempre que
+combinar com o signo (ex.: "Lua cheia em Libra: ..."); quando não combinar,
+a frase ainda é uma ordem com cara de piada sobre o tema. Nunca descreva só
+uma cena. Nada de "hoje" nem de Lua do dia: o post é lido ao longo da semana
+inteira.{evitar_txt}
 
 Devolva SO um objeto JSON:
 {{"gancho": "...", "legenda": "...", "frases": {{"Áries": "...", "Touro": "...", ...}}}}
