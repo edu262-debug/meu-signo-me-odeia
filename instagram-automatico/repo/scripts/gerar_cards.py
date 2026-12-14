@@ -3,7 +3,9 @@
 Desenha os cards da fila: carrosseis e posts soltos.
 
 Um item da fila com "slides" vira um carrossel (uma imagem por slide); um
-item com "frase" vira um card unico. Os PNGs saem em 1080x1350.
+item com "frase" vira um card unico. Os PNGs saem em 1080x1350. Todo card
+traz no selo a data a que a leitura se refere: a semana, no carrossel, ou o
+dia, no card solto.
 
     python3 scripts/gerar_cards.py
 """
@@ -49,6 +51,22 @@ SIGNOS = {
 
 ORDEM = list(SIGNOS)
 
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+DIAS_ABREV = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
+
+
+def rotulo_data(item: dict) -> str:
+    """A data a que a leitura se refere: a semana (carrossel) ou o dia (card solto)."""
+    from datetime import datetime, timedelta
+    quando = datetime.fromisoformat(item["quando"])
+    if item.get("slides"):
+        fim = datetime.fromisoformat(item["valido_ate"]) if item.get("valido_ate") else quando
+        ini = fim - timedelta(days=6)
+        if ini.month == fim.month:
+            return f"{ini.day} a {fim.day} {MESES[fim.month - 1]}"
+        return f"{ini.day} {MESES[ini.month - 1]} a {fim.day} {MESES[fim.month - 1]}"
+    return f"{DIAS_ABREV[quando.weekday()]}, {quando.day} {MESES[quando.month - 1]}"
+
 
 def slug(texto: str) -> str:
     sem = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode()
@@ -83,9 +101,9 @@ CABECA = f"""<!doctype html>
   }}
   .glifo {{ font-family:'Zodiaco'; color:{COR["ouro"]}; font-variant-emoji:text; }}
   .selo {{
-    align-self:center; padding:11px 26px; border:1px solid {COR["hairline_strong"]};
-    border-radius:999px; font-family:'Instrument Sans'; font-size:20px; line-height:26px;
-    font-weight:500; letter-spacing:0.04em; color:{COR["ink_muted"]};
+    align-self:center; padding:14px 34px; border:1px solid {COR["hairline_strong"]};
+    border-radius:999px; font-family:'Instrument Sans'; font-size:28px; line-height:34px;
+    font-weight:500; letter-spacing:0.03em; color:{COR["ink"]};
   }}
   .dados {{
     font-family:'Spline Sans Mono'; font-size:17px; line-height:22px;
@@ -125,10 +143,11 @@ def html_unico(tema: str, signo: str, frase: str, corpo: int) -> str:
 </div></body></html>"""
 
 
-def html_capa(tema: str, gancho: str, corpo: int) -> str:
+def html_capa(tema: str, gancho: str, corpo: int, data: str = "") -> str:
+    selo = f"Os 12 signos · {data}" if data else "Os 12 signos"
     return f"""{CABECA}
 <div id="card" style="padding:88px">
-  <div class="selo">Os 12 signos</div>
+  <div class="selo">{escapar(selo)}</div>
   <div style="flex-grow:1; align-self:stretch; display:flex; flex-direction:column;
               justify-content:center; align-items:center; min-height:0">
     <div style="font-family:'Fraunces'; font-size:132px; line-height:132px; color:{COR['ouro']};
@@ -266,9 +285,11 @@ def main() -> None:
 
         for item in pendentes:
             tema = item["tema"]
+            data = rotulo_data(item)
+            tema_selo = f"{tema} · {data}"
 
             if item.get("slides"):
-                # Primeiro descobre o maior corpo que serve para TODAS as duplas.
+                # Primeiro descobre o maior corpo que serve para TODOS os signos.
                 de_signo = [s for s in item["slides"] if s["tipo"] == "signo"]
                 comum = None
                 if de_signo:
@@ -276,7 +297,7 @@ def main() -> None:
                     for slide in de_signo:
                         medidos.append(desenhar(
                             pagina,
-                            lambda c, sl=slide: html_unico(tema, sl["signo"], sl["frase"], c),
+                            lambda c, sl=slide: html_unico(tema_selo, sl["signo"], sl["frase"], c),
                             corpo_para(slide["frase"], 94, 72),
                             RAIZ / item["arquivos"][0], so_medir=True))
                     comum = min(medidos)
@@ -287,13 +308,13 @@ def main() -> None:
                     if caminho.exists():
                         continue
                     if slide["tipo"] == "capa":
-                        html_de = lambda c, g=item.get("gancho", ""): html_capa(tema, g, c)
+                        html_de = lambda c, g=item.get("gancho", ""): html_capa(tema, g, c, data)
                         inicial = corpo_para(item.get("gancho", ""), 74, 56)
                     elif slide["tipo"] == "chamada":
-                        html_de = lambda c: html_chamada(tema)
+                        html_de = lambda c: html_chamada(tema_selo)
                         inicial = 86
                     else:
-                        html_de = lambda c, sl=slide: html_unico(tema, sl["signo"], sl["frase"], c)
+                        html_de = lambda c, sl=slide: html_unico(tema_selo, sl["signo"], sl["frase"], c)
                         inicial = comum
                     usado = desenhar(pagina, html_de, inicial, caminho,
                                      corpo_fixo=comum if slide["tipo"] == "signo" else None)
@@ -303,7 +324,7 @@ def main() -> None:
                 caminho = RAIZ / item["arquivo"]
                 if caminho.exists():
                     continue
-                html_de = lambda c, i=item: html_unico(tema, i["signo"], i["frase"], c)
+                html_de = lambda c, i=item: html_unico(tema_selo, i["signo"], i["frase"], c)
                 usado = desenhar(pagina, html_de, corpo_para(item["frase"], 94, 72), caminho)
                 print(f"{caminho.name}  unico  {usado}px")
                 feitos += 1
