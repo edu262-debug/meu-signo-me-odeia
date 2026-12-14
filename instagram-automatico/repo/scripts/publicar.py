@@ -2,11 +2,12 @@
 """
 Publica no Instagram os itens da fila cuja hora ja chegou.
 
-A Graph API nao aceita upload direto: ela busca a imagem por URL. Por isso os
+Suporta carrossel (item com "arquivos") e imagem unica (item com "arquivo").
+A Graph API nao aceita upload direto: ela busca a imagem por URL, por isso os
 cards ficam no proprio repositorio e sao servidos por raw.githubusercontent.
 
 Precisa de IG_USER_ID e IG_ACCESS_TOKEN no ambiente.
-Com PUBLICAR_DE_VERDADE=0 ele faz tudo menos chamar a API (ensaio).
+Com PUBLICAR_DE_VERDADE=0 faz tudo menos chamar a API (ensaio).
 """
 
 import os
@@ -19,7 +20,8 @@ import requests
 from comum import RAIZ, agora, gravar_fila, ler_config, ler_fila
 
 API = "https://graph.facebook.com/v21.0"
-ESPERA_MAXIMA = 60  # segundos aguardando o container ficar pronto
+ESPERA_MAXIMA = 120  # segundos aguardando os containers ficarem prontos
+MAX_SLIDES = 10      # teto da propria API para carrossel
 
 
 def url_publica(config: dict, arquivo: str) -> str:
@@ -31,18 +33,14 @@ def url_publica(config: dict, arquivo: str) -> str:
     )
 
 
-def criar_container(ig_id: str, token: str, imagem: str, legenda: str) -> str:
-    r = requests.post(
-        f"{API}/{ig_id}/media",
-        data={"image_url": imagem, "caption": legenda, "access_token": token},
-        timeout=60,
-    )
+def criar_container(ig_id: str, token: str, dados: dict) -> str:
+    r = requests.post(f"{API}/{ig_id}/media", data={**dados, "access_token": token}, timeout=60)
     r.raise_for_status()
     return r.json()["id"]
 
 
 def esperar(container: str, token: str) -> None:
-    """A Graph API precisa baixar e processar a imagem antes de publicar."""
+    """A Graph API baixa e processa a imagem antes de deixar publicar."""
     limite = time.time() + ESPERA_MAXIMA
     while time.time() < limite:
         r = requests.get(
@@ -55,9 +53,9 @@ def esperar(container: str, token: str) -> None:
         if estado == "FINISHED":
             return
         if estado == "ERROR":
-            raise RuntimeError("o Instagram recusou a imagem")
+            raise RuntimeError(f"o Instagram recusou o container {container}")
         time.sleep(4)
-    raise RuntimeError("o container nao ficou pronto a tempo")
+    raise RuntimeError("os containers nao ficaram prontos a tempo")
 
 
 def publicar_container(ig_id: str, token: str, container: str) -> str:
@@ -68,6 +66,31 @@ def publicar_container(ig_id: str, token: str, container: str) -> str:
     )
     r.raise_for_status()
     return r.json()["id"]
+
+
+def enviar_unico(ig_id: str, token: str, imagem: str, legenda: str) -> str:
+    container = criar_container(ig_id, token, {"image_url": imagem, "caption": legenda})
+    esperar(container, token)
+    return publicar_container(ig_id, token, container)
+
+
+def enviar_carrossel(ig_id: str, token: str, imagens: list, legenda: str) -> str:
+    """Um container por slide, depois um container do carrossel com todos."""
+    filhos = []
+    for imagem in imagens:
+        filhos.append(
+            criar_container(ig_id, token, {"image_url": imagem, "is_carousel_item": "true"})
+        )
+    for filho in filhos:
+        esperar(filho, token)
+
+    pai = criar_container(
+        ig_id,
+        token,
+        {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": legenda},
+    )
+    esperar(pai, token)
+    return publicar_container(ig_id, token, pai)
 
 
 def main() -> None:
@@ -82,43 +105,61 @@ def main() -> None:
 
     momento = agora(config)
     na_hora = [
-        i
-        for i in fila
-        if not i.get("publicado")
-        and datetime.fromisoformat(i["quando"]) <= momento
+        i for i in fila
+        if not i.get("publicado") and datetime.fromisoformat(i["quando"]) <= momento
     ]
-
     if not na_hora:
         print("Nada para publicar agora.")
         return
 
+    # Previsao vencida nao vai ao ar: melhor um silencio que um post errado.
+    vencidos = [
+        i for i in na_hora
+        if i.get("valido_ate") and datetime.fromisoformat(i["valido_ate"]) < momento
+    ]
+    for v in vencidos:
+        print(f"descartado por validade: {v.get('tema')} de {v['quando'][:10]}")
+        v["publicado"] = True
+        v["resultado"] = "descartado (fora da semana)"
+    na_hora = [i for i in na_hora if i not in vencidos]
+    if not na_hora:
+        gravar_fila(fila)
+        print("Tudo o que venceu ja estava fora de prazo. Nada publicado.")
+        return
+
     # Se varios venceram (o agendador ficou fora do ar), publica so o mais
-    # recente e reagenda o resto: enfileirar posts de uma vez queima alcance.
+    # recente e marca o resto: enfileirar posts de uma vez queima alcance.
     na_hora.sort(key=lambda i: i["quando"])
-    atrasados, item = na_hora[:-1], na_hora[-1]
-    for velho in atrasados:
-        print(f"pulado por atraso: {velho['arquivo']}")
+    for velho in na_hora[:-1]:
+        print(f"pulado por atraso: {velho.get('tema')}")
         velho["publicado"] = True
         velho["resultado"] = "pulado (atraso)"
+    item = na_hora[-1]
 
-    caminho = RAIZ / item["arquivo"]
-    if not caminho.exists():
-        sys.exit(f"O card {item['arquivo']} nao existe. Rode gerar_cards.py antes.")
+    arquivos = item.get("arquivos") or [item["arquivo"]]
+    if len(arquivos) > MAX_SLIDES:
+        sys.exit(f"{len(arquivos)} slides; o limite da API e {MAX_SLIDES}.")
+    faltando = [a for a in arquivos if not (RAIZ / a).exists()]
+    if faltando:
+        sys.exit(f"Faltam cards: {', '.join(faltando)}. Rode gerar_cards.py antes.")
 
-    imagem = url_publica(config, item["arquivo"])
+    imagens = [url_publica(config, a) for a in arquivos]
     legenda = item.get("legenda") or ""
-    print(f"publicando {item['arquivo']}")
-    print(f"  imagem: {imagem}")
+    forma = "carrossel" if len(imagens) > 1 else "card"
+    print(f"publicando {forma} — {item.get('tema')} ({len(imagens)} imagem(ns))")
+    for u in imagens:
+        print(f"  {u}")
 
     if not de_verdade:
         print("  ensaio: nada foi enviado ao Instagram")
         return
 
     try:
-        container = criar_container(ig_id, token, imagem, legenda)
-        esperar(container, token)
-        post = publicar_container(ig_id, token, container)
-    except Exception as erro:  # noqa: BLE001 - queremos registrar qualquer falha
+        if len(imagens) > 1:
+            post = enviar_carrossel(ig_id, token, imagens, legenda)
+        else:
+            post = enviar_unico(ig_id, token, imagens[0], legenda)
+    except Exception as erro:  # noqa: BLE001
         item["erro"] = str(erro)[:300]
         gravar_fila(fila)
         sys.exit(f"Falhou: {erro}")
