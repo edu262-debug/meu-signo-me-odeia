@@ -41,24 +41,24 @@ def agora(config: dict) -> datetime:
     return datetime.now(ZoneInfo(config["fuso"]))
 
 
-def proximos_horarios(config: dict, quantos: int, depois_de: datetime) -> list[datetime]:
-    """As proximas N datas de publicacao, nos dias e na hora do config."""
-    alvos = {DIAS[d] for d in config["dias_de_post"]}
+def proximas_vagas(config: dict, quantas: int, depois_de: datetime) -> list[tuple]:
+    """As proximas N vagas da grade: (datetime, tipo do post)."""
+    por_dia = {DIAS[g["dia"]]: g["tipo"] for g in config["grade"]}
     hora, minuto = (int(x) for x in config["hora_local"].split(":"))
     fuso = ZoneInfo(config["fuso"])
 
-    datas = []
+    vagas = []
     dia = depois_de.astimezone(fuso).replace(
         hour=hora, minute=minuto, second=0, microsecond=0
     )
     if dia <= depois_de:
         dia += timedelta(days=1)
 
-    while len(datas) < quantos:
-        if dia.weekday() in alvos:
-            datas.append(dia)
+    while len(vagas) < quantas:
+        if dia.weekday() in por_dia:
+            vagas.append((dia, por_dia[dia.weekday()]))
         dia += timedelta(days=1)
-    return datas
+    return vagas
 
 
 def ultimo_horario(fila: list[dict], config: dict) -> datetime:
