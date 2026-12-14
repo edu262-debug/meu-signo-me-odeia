@@ -74,7 +74,7 @@ def enviar_unico(ig_id: str, token: str, imagem: str, legenda: str) -> str:
     return publicar_container(ig_id, token, container)
 
 
-def enviar_carrossel(ig_id: str, token: str, imagens: list, legenda: str) -> str:
+def enviar_carrossel(ig_id: str, token: str, imagens: list[str], legenda: str) -> str:
     """Um container por slide, depois um container do carrossel com todos."""
     filhos = []
     for imagem in imagens:
@@ -93,6 +93,38 @@ def enviar_carrossel(ig_id: str, token: str, imagens: list, legenda: str) -> str
     return publicar_container(ig_id, token, pai)
 
 
+def teste_reel(config: dict, fila: list, ig_id: str, token: str) -> None:
+    """Ensaio do Reel: cria o container de video e espera o Instagram aceitar
+    ou recusar. NUNCA publica. So roda numa execucao manual com o arquivo
+    teste_reel.flag na raiz."""
+    item = next((i for i in fila if i.get("reel") and not i.get("publicado")), None)
+    if not item:
+        print("Teste de Reel: nenhum item pendente com video.")
+        return
+    url = url_publica(config, item["reel"])
+    print(f"Teste de Reel: {url}")
+    cab = requests.head(url, allow_redirects=True, timeout=30)
+    print(f"  link: HTTP {cab.status_code}, {cab.headers.get('content-type')}, "
+          f"{cab.headers.get('content-length')} bytes")
+    r = requests.post(f"{API}/{ig_id}/media", data={
+        "media_type": "REELS", "video_url": url,
+        "caption": "teste tecnico (nao publicar)", "share_to_feed": "true",
+        "access_token": token}, timeout=60)
+    print(f"  criar container: HTTP {r.status_code} {r.text[:300]}")
+    if not r.ok:
+        return
+    container = r.json()["id"]
+    limite = time.time() + 300
+    while time.time() < limite:
+        s = requests.get(f"{API}/{container}", params={
+            "fields": "status_code,status", "access_token": token}, timeout=30).json()
+        print(f"  estado: {s.get('status_code')} {s.get('status', '')}")
+        if s.get("status_code") in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        time.sleep(10)
+    print("Teste de Reel encerrado. Nada foi publicado.")
+
+
 def main() -> None:
     config = ler_config()
     fila = ler_fila()
@@ -103,6 +135,14 @@ def main() -> None:
     if de_verdade and not (ig_id and token):
         sys.exit("Faltam IG_USER_ID e IG_ACCESS_TOKEN no ambiente.")
 
+    if (os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and (RAIZ / "teste_reel.flag").exists()):
+        try:
+            teste_reel(config, fila, ig_id, token)
+        except Exception as erro:  # noqa: BLE001
+            print(f"Teste de Reel falhou: {erro}")
+        return
+
     momento = agora(config)
     na_hora = [
         i for i in fila
@@ -112,6 +152,8 @@ def main() -> None:
         print("Nada para publicar agora.")
         return
 
+    # Se varios venceram (o agendador ficou fora do ar), publica so o mais
+    # recente e marca o resto: enfileirar posts de uma vez queima alcance.
     # Previsao vencida nao vai ao ar: melhor um silencio que um post errado.
     vencidos = [
         i for i in na_hora
@@ -127,8 +169,6 @@ def main() -> None:
         print("Tudo o que venceu ja estava fora de prazo. Nada publicado.")
         return
 
-    # Se varios venceram (o agendador ficou fora do ar), publica so o mais
-    # recente e marca o resto: enfileirar posts de uma vez queima alcance.
     na_hora.sort(key=lambda i: i["quando"])
     for velho in na_hora[:-1]:
         print(f"pulado por atraso: {velho.get('tema')}")
@@ -159,7 +199,7 @@ def main() -> None:
             post = enviar_carrossel(ig_id, token, imagens, legenda)
         else:
             post = enviar_unico(ig_id, token, imagens[0], legenda)
-    except Exception as erro:  # noqa: BLE001
+    except Exception as erro:  # noqa: BLE001 - qualquer falha precisa ficar registrada
         item["erro"] = str(erro)[:300]
         gravar_fila(fila)
         sys.exit(f"Falhou: {erro}")
