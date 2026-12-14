@@ -12,6 +12,7 @@ a geracao dos cards.
 import base64
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -24,6 +25,16 @@ QUANTOS = int(os.environ.get("REEL_MAX", "2"))
 FPS = 24
 DURACOES = [3.8] + [4.7] * 6 + [4.4]
 PAGINA = Path(__file__).parent / "reel" / "anim.html"
+
+
+def achar_ffmpeg() -> str:
+    """O ffmpeg do sistema, ou um binario estatico via pip quando o runner nao tem."""
+    achado = shutil.which("ffmpeg")
+    if achado:
+        return achado
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "imageio-ffmpeg"], check=True)
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
 
 
 def garantir_numpy():
@@ -118,13 +129,14 @@ def renderizar(item: dict, destino: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         wav, mudo = Path(tmp) / "trilha.wav", Path(tmp) / "mudo.mp4"
         garantir_numpy()
+        ffmpeg = achar_ffmpeg()
         cenas, acc = [], 0.0
         for d in DURACOES[:-1]:
             acc += d
             cenas.append(acc)
         trilha(wav, total, cenas)
         ff = subprocess.Popen(
-            ["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg",
+            [ffmpeg, "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg",
              "-framerate", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast",
              "-crf", "19", "-pix_fmt", "yuv420p", str(mudo)], stdin=subprocess.PIPE)
         with sync_playwright() as p:
@@ -141,7 +153,7 @@ def renderizar(item: dict, destino: Path) -> None:
         ff.stdin.close()
         if ff.wait() != 0:
             raise RuntimeError("ffmpeg falhou ao montar o video")
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mudo), "-i", str(wav),
+        subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-i", str(mudo), "-i", str(wav),
                         "-af", "loudnorm=I=-16:TP=-1.5", "-c:v", "copy", "-c:a", "aac",
                         "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(destino)],
                        check=True)
