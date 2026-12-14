@@ -3,9 +3,7 @@
 Desenha os cards da fila: carrosseis e posts soltos.
 
 Um item da fila com "slides" vira um carrossel (uma imagem por slide); um
-item com "frase" vira um card unico. Os PNGs saem em 1080x1350. Todo card
-traz no selo a data a que a leitura se refere: a semana, no carrossel, ou o
-dia, no card solto.
+item com "frase" vira um card unico. Os PNGs saem em 1080x1350.
 
     python3 scripts/gerar_cards.py
 """
@@ -54,6 +52,7 @@ ORDEM = list(SIGNOS)
 # Mude este texto quando o desenho dos cards mudar: na proxima execucao, todos
 # os cards ainda nao publicados sao redesenhados, mesmo que o PNG ja exista.
 VERSAO_LAYOUT = "2-data-no-selo"
+
 
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 DIAS_ABREV = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
@@ -299,7 +298,7 @@ def main() -> None:
             tema_selo = f"{tema} · {data}"
 
             if item.get("slides"):
-                # Primeiro descobre o maior corpo que serve para TODOS os signos.
+                # Primeiro descobre o maior corpo que serve para TODAS as duplas.
                 de_signo = [s for s in item["slides"] if s["tipo"] == "signo"]
                 comum = None
                 if de_signo:
@@ -343,7 +342,15 @@ def main() -> None:
 
     marcador.parent.mkdir(parents=True, exist_ok=True)
     marcador.write_text(VERSAO_LAYOUT + "\n")
+
     print(f"\n{feitos} imagens geradas." if feitos else "\nTudo ja estava desenhado.")
+
+    # Reels dos carrosseis pendentes. Falhar aqui nunca derruba os cards.
+    try:
+        import gerar_reels
+        gerar_reels.main()
+    except Exception as erro:  # noqa: BLE001
+        print(f"Reels: falhou ({erro}).")
 
 
 if __name__ == "__main__":
