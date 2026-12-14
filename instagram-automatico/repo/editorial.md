@@ -24,6 +24,22 @@ Toda frase precisa usar pelo menos uma. De preferência duas.
    marcou a reunião de alinhamento do retorno" vence qualquer frase sobre o
    que Capricórnio é.
 
+## Os dois formatos
+
+**Carrossel temático** (quarta e domingo) é o formato principal: um tema por
+semana e os doze signos falando dele, em dois posts — seis signos cada. Oito
+slides: capa com o tema e o gancho, um slide por signo e um slide de chamada
+para o Decano. Um signo por slide é o que faz a pessoa mandar o próprio para
+o story. O Instagram aceita no máximo dez imagens por carrossel.
+
+Cada frase ocupa um slide inteiro, então pode ir até 90 caracteres. Todas
+falam do mesmo tema; o céu da semana entra na capa e, onde render, em uma ou
+duas frases dos signos que ele mais toca. Não force astrologia nos outros.
+Nada de "hoje" nem de Lua do dia: o post é lido ao longo da semana inteira.
+
+**Card solto** (sexta) é um signo só, no formato de dica descrito abaixo.
+Serve para intercalar e para reagir ao que está no céu naquele dia.
+
 ## O formato: dica da semana, não frase solta
 
 Cada post é uma orientação para aquele dia, ancorada no céu real — que vem
