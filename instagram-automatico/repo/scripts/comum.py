@@ -64,11 +64,12 @@ def proximas_vagas(config: dict, quantas: int, depois_de: datetime) -> list[tupl
 def ultimo_horario(fila: list[dict], config: dict) -> datetime:
     """A data do ultimo item agendado, ou agora se a fila estiver vazia."""
     fuso = ZoneInfo(config["fuso"])
-    marcados = [datetime.fromisoformat(i["quando"]) for i in fila if i.get("quando")]
+    marcados = [datetime.fromisoformat(i["quando"]) for i in fila
+                if i.get("quando") and i.get("tipo") != "reel_avulso"]
     if not marcados:
         return agora(config)
     return max(marcados).astimezone(fuso)
 
 
 def pendentes(fila: list[dict]) -> list[dict]:
-    return [i for i in fila if not i.get("publicado")]
+    return [i for i in fila if not i.get("publicado") and i.get("tipo") != "reel_avulso"]

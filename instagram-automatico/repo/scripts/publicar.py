@@ -149,6 +149,35 @@ def enviar_reel(config: dict, ig_id: str, token: str, item: dict, legenda: str) 
     raise RuntimeError("o Reel nao ficou pronto a tempo")
 
 
+def publicar_reel_avulso(config: dict, fila: list, item: dict, ig_id: str, token: str,
+                         de_verdade: bool, momento) -> None:
+    """Reel que vai sozinho nos dias sem carrossel (item com tipo reel_avulso).
+    Tenta ate 3 vezes (o agendador roda de 15 em 15 min); depois desiste e
+    segue a fila, para um video ruim nao travar tudo."""
+    print(f"publicando reel avulso — {item.get('tema')} ({item['reel']})")
+    if not de_verdade:
+        print("  ensaio: nada foi enviado ao Instagram")
+        return
+    try:
+        if not (RAIZ / item["reel"]).exists():
+            raise RuntimeError(f"arquivo ausente no repositorio: {item['reel']}")
+        post = enviar_reel(config, ig_id, token, item, item.get("legenda") or "")
+    except Exception as erro:  # noqa: BLE001
+        item["tentativas"] = item.get("tentativas", 0) + 1
+        item["erro"] = str(erro)[:300]
+        if item["tentativas"] >= 3:
+            item["publicado"] = True
+            item["resultado"] = "falhou (3 tentativas)"
+        gravar_fila(fila)
+        sys.exit(f"Falhou: {erro}")
+    item["publicado"] = True
+    item["resultado"] = post
+    item["publicado_em"] = momento.isoformat()
+    item.pop("erro", None)
+    gravar_fila(fila)
+    print(f"  publicado: {post}")
+
+
 def main() -> None:
     config = ler_config()
     fila = ler_fila()
@@ -199,6 +228,10 @@ def main() -> None:
         velho["publicado"] = True
         velho["resultado"] = "pulado (atraso)"
     item = na_hora[-1]
+
+    if item.get("tipo") == "reel_avulso":
+        publicar_reel_avulso(config, fila, item, ig_id, token, de_verdade, momento)
+        return
 
     arquivos = item.get("arquivos") or [item["arquivo"]]
     if len(arquivos) > MAX_SLIDES:

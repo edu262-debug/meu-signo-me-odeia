@@ -274,7 +274,7 @@ def main() -> None:
     from comum import ler_fila
 
     fila = ler_fila()
-    pendentes = [i for i in fila if not i.get("publicado")]
+    pendentes = [i for i in fila if not i.get("publicado") and i.get("tipo") != "reel_avulso"]
     if not pendentes:
         print("Nada pendente na fila.")
         return
