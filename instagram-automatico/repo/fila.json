@@ -72,6 +72,14 @@
     "reel": "cards/reels/007-relacionamento-p1.mp4"
   },
   {
+    "tipo": "reel_avulso",
+    "tema": "Ranking cósmico: rancor",
+    "legenda": "Ranking cósmico: quem mais guarda rancor. O primeiro lugar não esquece nem a data. Marca aquele amigo que se identificou e conta nos comentários qual é o seu. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-17T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/rank-rancor.mp4",
+    "publicado": false
+  },
+  {
     "tipo": "unico",
     "tema": "Trabalho",
     "signo": "Leão",
@@ -79,6 +87,14 @@
     "legenda": "A dica é grátis. O mapa completo está no Decano.",
     "quando": "2026-12-18T19:10:00-03:00",
     "arquivo": "cards/004-trabalho-leao.png",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Seu signo quando: te deixa no vácuo",
+    "legenda": "Seu signo quando o crush visualiza e não responde. Marca aquele amigo que é igualzinho e conta nos comentários qual é o seu jeito de sofrer em silêncio. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-19T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/signo-quando-vacuo.mp4",
     "publicado": false
   },
   {
@@ -138,8 +154,23 @@
       "cards/008-relacionamento-p2-07.png",
       "cards/008-relacionamento-p2-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/008-relacionamento-p2.mp4"
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Culpa do zodíaco: é do zodíaco",
+    "legenda": "Culpa do zodíaco: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua e marca quem sempre usa a mesma. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-21T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/culpa-do-zodiaco.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Ciúme disfarçado: e finge que não",
+    "legenda": "O que cada signo faz com ciúme e finge que não. Marca quem se reconheceu e conta nos comentários o que o seu signo faz quando fica com ciúme. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-22T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/signo-ciume.mp4",
+    "publicado": false
   },
   {
     "tipo": "carrossel",
@@ -201,6 +232,14 @@
     "publicado": false
   },
   {
+    "tipo": "reel_avulso",
+    "tema": "Seu signo no Natal: no Natal",
+    "legenda": "Seu signo no grupo da família no Natal. Marca aquele parente que é igualzinho e conta nos comentários qual figurinha você mandou primeiro. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-24T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/signo-natal-familia.mp4",
+    "publicado": false
+  },
+  {
     "tipo": "unico",
     "tema": "Trabalho",
     "signo": "Capricórnio",
@@ -208,6 +247,14 @@
     "legenda": "A dica é grátis. O mapa completo está no Decano.",
     "quando": "2026-12-25T19:10:00-03:00",
     "arquivo": "cards/005-trabalho-capricornio.png",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Seu signo: pedindo desculpa",
+    "legenda": "Seu signo pedindo desculpa. Marca quem pede desculpa desse jeito e conta nos comentários como o seu signo faz as pazes. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-26T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/signo-pedindo-desculpa.mp4",
     "publicado": false
   },
   {
@@ -270,6 +317,22 @@
     "publicado": false
   },
   {
+    "tipo": "reel_avulso",
+    "tema": "Ranking cósmico: dezembro",
+    "legenda": "Ranking cósmico: quem mais gasta em dezembro. O primeiro lugar leva o terceiro presente e ainda diz que foi uma escolha difícil. Marca aquele amigo que vai viver de miojo em janeiro e conta o seu signo nos comentários. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-28T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/rank-gasto-dezembro.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Ranking cósmico: confirmado",
+    "legenda": "Ranking cósmico: quem some quando o rolê é confirmado. O primeiro lugar confirmou para dois e foi a nenhum. Marca aquele amigo que nunca aparece e conta nos comentários qual é o seu signo. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-29T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/rank-some-role.mp4",
+    "publicado": false
+  },
+  {
     "tipo": "carrossel",
     "tema": "Trabalho",
     "parte": 1,
@@ -329,6 +392,14 @@
     "publicado": false
   },
   {
+    "tipo": "reel_avulso",
+    "tema": "Culpa do zodíaco: ainda é do zodíaco",
+    "legenda": "Culpa do zodíaco, parte 2: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-31T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/culpa-do-zodiaco-2.mp4",
+    "publicado": false
+  },
+  {
     "tipo": "unico",
     "tema": "Relacionamento",
     "signo": "Escorpião",
@@ -338,6 +409,14 @@
     "quando": "2027-01-01T19:10:00-03:00",
     "valido_ate": "2027-01-01T23:59:00-03:00",
     "arquivo": "cards/017-relacionamento-escorpiao.png",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Ranking cósmico: responder",
+    "legenda": "Ranking cósmico: quem mais demora para responder mensagem. Marca aquele amigo que visualiza e some e conta nos comentários o seu tempo médio de resposta. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2027-01-02T19:10:00-03:00",
+    "reel": "cards/reels/avulsos/rank-demora-responder.mp4",
     "publicado": false
   },
   {
