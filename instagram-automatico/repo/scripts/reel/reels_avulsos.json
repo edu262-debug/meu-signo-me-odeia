@@ -1,0 +1,341 @@
+[
+ {
+  "id": "rank-rancor",
+  "selo": "Ranking cósmico",
+  "abre": "Os signos que mais guardam",
+  "tema": "rancor",
+  "itens": [
+   {
+    "pos": 5,
+    "signo": "Capricórnio",
+    "frase": "Não esquece. Só espera o momento certo de cobrar."
+   },
+   {
+    "pos": 4,
+    "signo": "Câncer",
+    "frase": "Perdoa chorando e lembra para sempre."
+   },
+   {
+    "pos": 3,
+    "signo": "Touro",
+    "frase": "Teimoso demais para soltar. Rancor com plano de carreira."
+   },
+   {
+    "pos": 2,
+    "signo": "Virgem",
+    "frase": "Tem planilha. Com data, hora e o que você disse."
+   },
+   {
+    "pos": 1,
+    "signo": "Escorpião",
+    "frase": "O rancor tem pasta, arquivo e backup na nuvem."
+   }
+  ],
+  "fecha": "Marca o signo que guarda {rancor} de você.",
+  "legenda": "Ranking cósmico: quem mais guarda rancor. O primeiro lugar não esquece nem a data. Marca aquele amigo que se identificou e conta nos comentários qual é o seu. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "signo-quando-vacuo",
+  "selo": "Seu signo quando",
+  "abre": "Seu signo quando o crush",
+  "tema": "te deixa no vácuo",
+  "numero": false,
+  "dica": "cada signo reage de um jeito →",
+  "itens": [
+   {
+    "signo": "Áries",
+    "frase": "Mandou 14 mensagens, ligou e já está de casaco. Tudo em 4 minutos."
+   },
+   {
+    "signo": "Câncer",
+    "frase": "Chora, ouve a mesma música e posta uma indireta para ninguém."
+   },
+   {
+    "signo": "Virgem",
+    "frase": "Relê a conversa 11 vezes procurando em que vírgula errou."
+   },
+   {
+    "signo": "Libra",
+    "frase": "Pede a opinião de cinco amigos antes de mandar um oi."
+   },
+   {
+    "signo": "Escorpião",
+    "frase": "Não manda nada. Só anota. Vai lembrar disso em 2031."
+   }
+  ],
+  "fecha": "Marca quem te deixou no {vácuo}.",
+  "legenda": "Seu signo quando o crush visualiza e não responde. Marca aquele amigo que é igualzinho e conta nos comentários qual é o seu jeito de sofrer em silêncio. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "culpa-do-zodiaco",
+  "selo": "Culpa do zodíaco",
+  "abre": "Hoje a culpa",
+  "tema": "é do zodíaco",
+  "numero": false,
+  "dica": "cada signo com a sua desculpa →",
+  "itens": [
+   {
+    "signo": "Áries",
+    "frase": "Brigou no trânsito por nada. Culpa de Marte, claro."
+   },
+   {
+    "signo": "Gêmeos",
+    "frase": "Mandou o áudio de 7 minutos para a pessoa errada. Culpa de Mercúrio."
+   },
+   {
+    "signo": "Virgem",
+    "frase": "Corrigiu a chefe em plena reunião. Culpa dela, que errou primeiro."
+   },
+   {
+    "signo": "Sagitário",
+    "frase": "Falou a verdade que ninguém pediu. Culpa de Júpiter, que exagera."
+   },
+   {
+    "signo": "Peixes",
+    "frase": "Abriu a geladeira e esqueceu por quê. Culpa de Netuno."
+   }
+  ],
+  "fecha": "Qual {desculpa} é a sua? Conta nos comentários.",
+  "legenda": "Culpa do zodíaco: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua e marca quem sempre usa a mesma. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+  "pill": "Culpa do zodíaco",
+  "botao": "comente a sua desculpa"
+ },
+ {
+  "id": "rank-gasto-dezembro",
+  "selo": "Ranking cósmico",
+  "abre": "Os signos que mais gastam em",
+  "tema": "dezembro",
+  "itens": [
+   {
+    "pos": 5,
+    "signo": "Capricórnio",
+    "frase": "Gasta, mas anota tudo numa planilha de culpa."
+   },
+   {
+    "pos": 4,
+    "signo": "Virgem",
+    "frase": "Compara preço em 9 sites e compra no primeiro."
+   },
+   {
+    "pos": 3,
+    "signo": "Leão",
+    "frase": "Presente bom é presente que todo mundo vê."
+   },
+   {
+    "pos": 2,
+    "signo": "Touro",
+    "frase": "Só compra o melhor, e o melhor nunca está na promoção."
+   },
+   {
+    "pos": 1,
+    "signo": "Libra",
+    "frase": "Não consegue escolher, então leva os dois. E o terceiro."
+   }
+  ],
+  "fecha": "Marca quem {gasta} demais em dezembro.",
+  "legenda": "Ranking cósmico: quem mais gasta em dezembro. O primeiro lugar leva o terceiro presente e ainda diz que foi uma escolha difícil. Marca aquele amigo que vai viver de miojo em janeiro e conta o seu signo nos comentários. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "signo-natal-familia",
+  "selo": "Seu signo no Natal",
+  "abre": "Seu signo no grupo da família",
+  "tema": "no Natal",
+  "numero": false,
+  "pill": "Seu signo no Natal",
+  "dica": "cada signo no grupo →",
+  "itens": [
+   {
+    "signo": "Áries",
+    "frase": "Já discutiu política antes de a ceia sair do forno."
+   },
+   {
+    "signo": "Touro",
+    "frase": "Só aparece quando alguém fala de comida."
+   },
+   {
+    "signo": "Gêmeos",
+    "frase": "Mandou 40 figurinhas e nenhuma resposta útil."
+   },
+   {
+    "signo": "Câncer",
+    "frase": "Organizou tudo e chorou no amigo secreto."
+   },
+   {
+    "signo": "Capricórnio",
+    "frase": "Visualizou. Vai responder dia 27."
+   }
+  ],
+  "fecha": "Marca o parente que é {assim}.",
+  "legenda": "Seu signo no grupo da família no Natal. Marca aquele parente que é igualzinho e conta nos comentários qual figurinha você mandou primeiro. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "signo-ciume",
+  "selo": "Ciúme disfarçado",
+  "abre": "O que cada signo faz com ciúme",
+  "tema": "e finge que não",
+  "numero": false,
+  "pill": "Ciúme disfarçado",
+  "dica": "cada signo disfarça de um jeito →",
+  "itens": [
+   {
+    "signo": "Leão",
+    "frase": "Elogia a outra pessoa com sorriso de quem quer te ver cair."
+   },
+   {
+    "signo": "Escorpião",
+    "frase": "Já sabe o sobrenome, a cidade e o que ela comeu ontem."
+   },
+   {
+    "signo": "Touro",
+    "frase": "Fica quieto. O silêncio dura 3 dias."
+   },
+   {
+    "signo": "Áries",
+    "frase": "Diz que não liga e liga."
+   },
+   {
+    "signo": "Câncer",
+    "frase": "Posta foto de comida para parecer feliz."
+   }
+  ],
+  "fecha": "Marca quem diz que {não liga}.",
+  "legenda": "O que cada signo faz com ciúme e finge que não. Marca quem se reconheceu e conta nos comentários o que o seu signo faz quando fica com ciúme. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "rank-some-role",
+  "selo": "Ranking cósmico",
+  "abre": "Os signos que somem quando o rolê é",
+  "tema": "confirmado",
+  "itens": [
+   {
+    "pos": 5,
+    "signo": "Gêmeos",
+    "frase": "Estava animadíssimo. Agora está \"vendo\"."
+   },
+   {
+    "pos": 4,
+    "signo": "Peixes",
+    "frase": "Chega no horário. No de ontem."
+   },
+   {
+    "pos": 3,
+    "signo": "Aquário",
+    "frase": "Some, volta com uma teoria e vai embora."
+   },
+   {
+    "pos": 2,
+    "signo": "Capricórnio",
+    "frase": "Tem reunião. Sempre tem reunião."
+   },
+   {
+    "pos": 1,
+    "signo": "Libra",
+    "frase": "Confirmou para os dois rolês e foi a nenhum."
+   }
+  ],
+  "fecha": "Marca quem {some} quando o rolê é confirmado.",
+  "legenda": "Ranking cósmico: quem some quando o rolê é confirmado. O primeiro lugar confirmou para dois e foi a nenhum. Marca aquele amigo que nunca aparece e conta nos comentários qual é o seu signo. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "signo-pedindo-desculpa",
+  "selo": "Seu signo",
+  "abre": "Seu signo",
+  "tema": "pedindo desculpa",
+  "numero": false,
+  "pill": "Seu signo pedindo desculpa",
+  "dica": "cada signo pede de um jeito →",
+  "itens": [
+   {
+    "signo": "Áries",
+    "frase": "Pede desculpa gritando, mas pede."
+   },
+   {
+    "signo": "Leão",
+    "frase": "Pede desculpa com um presente e uma pequena palestra."
+   },
+   {
+    "signo": "Virgem",
+    "frase": "Pede desculpa com um texto de 3 parágrafos e fonte."
+   },
+   {
+    "signo": "Escorpião",
+    "frase": "Não pede. Faz um jantar e espera você entender."
+   },
+   {
+    "signo": "Sagitário",
+    "frase": "Pede desculpa e repete o que disse com outras palavras."
+   }
+  ],
+  "fecha": "Marca quem pede desculpa {assim}.",
+  "legenda": "Seu signo pedindo desculpa. Marca quem pede desculpa desse jeito e conta nos comentários como o seu signo faz as pazes. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ },
+ {
+  "id": "culpa-do-zodiaco-2",
+  "selo": "Culpa do zodíaco",
+  "abre": "Hoje a culpa",
+  "tema": "ainda é do zodíaco",
+  "numero": false,
+  "pill": "Culpa do zodíaco #2",
+  "dica": "mais desculpas astrais →",
+  "itens": [
+   {
+    "signo": "Touro",
+    "frase": "Comprou o terceiro pote de sorvete. Culpa de Vênus, que gosta de conforto."
+   },
+   {
+    "signo": "Câncer",
+    "frase": "Chorou com propaganda de banco. Culpa da Lua."
+   },
+   {
+    "signo": "Libra",
+    "frase": "Levou 40 minutos para escolher o que comer. Culpa da balança, que não decide."
+   },
+   {
+    "signo": "Escorpião",
+    "frase": "Leu a mensagem e fingiu que não viu. Culpa de Plutão, que gosta de mistério."
+   },
+   {
+    "signo": "Aquário",
+    "frase": "Esqueceu o aniversário de todo mundo. Culpa de Urano, que vive em outro planeta."
+   }
+  ],
+  "fecha": "Qual {desculpa} é a sua? Conta nos comentários.",
+  "legenda": "Culpa do zodíaco, parte 2: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+  "botao": "comente a sua desculpa"
+ },
+ {
+  "id": "rank-demora-responder",
+  "selo": "Ranking cósmico",
+  "abre": "Os signos que mais demoram para",
+  "tema": "responder",
+  "itens": [
+   {
+    "pos": 5,
+    "signo": "Libra",
+    "frase": "Está escolhendo as palavras. Há 3 dias."
+   },
+   {
+    "pos": 4,
+    "signo": "Aquário",
+    "frase": "Respondeu na cabeça. Nunca digitou."
+   },
+   {
+    "pos": 3,
+    "signo": "Capricórnio",
+    "frase": "Responde quando acabar a reunião de 2024."
+   },
+   {
+    "pos": 2,
+    "signo": "Sagitário",
+    "frase": "Leu, achou engraçado e saiu para viver a vida."
+   },
+   {
+    "pos": 1,
+    "signo": "Peixes",
+    "frase": "Está no mundo da lua. Já chega."
+   }
+  ],
+  "fecha": "Marca quem demora para {responder}.",
+  "legenda": "Ranking cósmico: quem mais demora para responder mensagem. Marca aquele amigo que visualiza e some e conta nos comentários o seu tempo médio de resposta. #signos #astrologia #memedesigno #humorastral #meusignomeodeia"
+ }
+]
