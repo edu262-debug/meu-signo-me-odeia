@@ -125,6 +125,30 @@ def teste_reel(config: dict, fila: list, ig_id: str, token: str) -> None:
     print("Teste de Reel encerrado. Nada foi publicado.")
 
 
+def enviar_reel(config: dict, ig_id: str, token: str, item: dict, legenda: str) -> str:
+    """Publica o Reel do item (video em cards/reels). Chamado so depois do
+    carrossel ja estar no ar e gravado na fila; qualquer falha aqui e isolada."""
+    url = url_publica(config, item["reel"])
+    cab = requests.head(url, allow_redirects=True, timeout=30)
+    if cab.status_code != 200:
+        raise RuntimeError(f"video inacessivel (HTTP {cab.status_code}): {url}")
+    container = criar_container(ig_id, token, {
+        "media_type": "REELS", "video_url": url,
+        "caption": legenda, "share_to_feed": "true"})
+    limite = time.time() + 420
+    while time.time() < limite:
+        s = requests.get(f"{API}/{container}", params={
+            "fields": "status_code,status", "access_token": token}, timeout=30).json()
+        estado = s.get("status_code")
+        print(f"  reel: {estado}")
+        if estado == "FINISHED":
+            return publicar_container(ig_id, token, container)
+        if estado in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"o Instagram recusou o Reel: {s.get('status', '')}")
+        time.sleep(10)
+    raise RuntimeError("o Reel nao ficou pronto a tempo")
+
+
 def main() -> None:
     config = ler_config()
     fila = ler_fila()
@@ -210,6 +234,21 @@ def main() -> None:
     item.pop("erro", None)
     gravar_fila(fila)
     print(f"  publicado: {post}")
+
+    # Reel do mesmo item, depois do carrossel. Falha aqui nunca desfaz nem
+    # repete o carrossel: o item ja esta marcado como publicado.
+    if item.get("reel") and not item.get("reel_resultado"):
+        if not (RAIZ / item["reel"]).exists():
+            print("  reel: arquivo ausente, pulado.")
+            return
+        try:
+            item["reel_resultado"] = enviar_reel(config, ig_id, token, item, legenda)
+            item.pop("erro_reel", None)
+            print(f"  reel publicado: {item['reel_resultado']}")
+        except Exception as erro:  # noqa: BLE001
+            item["erro_reel"] = str(erro)[:300]
+            print(f"  reel falhou (carrossel segue publicado): {erro}")
+        gravar_fila(fila)
 
 
 if __name__ == "__main__":
