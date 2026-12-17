@@ -68,8 +68,11 @@
       "cards/007-relacionamento-p1-07.png",
       "cards/007-relacionamento-p1-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/007-relacionamento-p1.mp4"
+    "publicado": true,
+    "reel": "cards/reels/007-relacionamento-p1.mp4",
+    "resultado": "17930381532205784",
+    "publicado_em": "2026-12-16T21:30:33.160097-03:00",
+    "reel_resultado": "17918082918564349"
   },
   {
     "tipo": "reel_avulso",
