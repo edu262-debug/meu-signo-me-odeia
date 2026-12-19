@@ -161,7 +161,8 @@
       "cards/008-relacionamento-p2-07.png",
       "cards/008-relacionamento-p2-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/008-relacionamento-p2.mp4"
   },
   {
     "tipo": "reel_avulso",
@@ -236,7 +237,8 @@
       "cards/009-dinheiro-p1-07.png",
       "cards/009-dinheiro-p1-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/009-dinheiro-p1.mp4"
   },
   {
     "tipo": "reel_avulso",
