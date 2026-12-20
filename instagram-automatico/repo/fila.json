@@ -163,8 +163,11 @@
       "cards/008-relacionamento-p2-07.png",
       "cards/008-relacionamento-p2-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/008-relacionamento-p2.mp4"
+    "publicado": true,
+    "reel": "cards/reels/008-relacionamento-p2.mp4",
+    "resultado": "18134257231865691",
+    "publicado_em": "2026-12-20T19:21:26.788482-03:00",
+    "reel_resultado": "17966444519998474"
   },
   {
     "tipo": "reel_avulso",
