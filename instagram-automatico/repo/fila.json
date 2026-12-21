@@ -190,9 +190,9 @@
     "tema": "Dinheiro",
     "parte": 1,
     "gancho": "O que fazer com o dinheiro na semana do Natal",
-    "legenda": "Dicas da semana no dinheiro para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem vai parcelar o presente. A parte 2, de Libra a Peixes, sai no dia 27/12. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #astrologiafinanceira #meusignomeodeia",
+    "legenda": "Dicas da semana no dinheiro para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem vai parcelar o presente. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #astrologiafinanceira #meusignomeodeia",
     "ceu": "Sol em Sagitário · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 22/12: Sol entra em Capricórnio; 24/12: lua cheia em Câncer; 26/12: Mercúrio entra em Capricórnio",
-    "quando": "2026-12-23T19:00:00-03:00",
+    "quando": "2026-12-23T12:00:00-03:00",
     "valido_ate": "2026-12-27T23:59:00-03:00",
     "slides": [
       {
@@ -246,39 +246,13 @@
     "reel": "cards/reels/009-dinheiro-p1.mp4"
   },
   {
-    "tipo": "reel_avulso",
-    "tema": "Seu signo no Natal: no Natal",
-    "legenda": "Seu signo no grupo da família no Natal. Marca aquele parente que é igualzinho e conta nos comentários qual figurinha você mandou primeiro. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
-    "quando": "2026-12-24T21:00:00-03:00",
-    "reel": "cards/reels/avulsos/signo-natal-familia.mp4",
-    "publicado": false
-  },
-  {
-    "tipo": "unico",
-    "tema": "Trabalho",
-    "signo": "Capricórnio",
-    "frase": "Lua cheia em Câncer. Natal em família: não marque reunião de {alinhamento do retorno}.",
-    "legenda": "Capricórnio, isso foi com você. Marca um Capricórnio que precisa ver, e salva para lembrar. Quer a sua semana com o céu do seu mapa? Está no Decano, link na bio.\n\n#capricornio #signos #astrologia #humorastral #meusignomeodeia",
-    "quando": "2026-12-25T10:00:00-03:00",
-    "arquivo": "cards/005-trabalho-capricornio.png",
-    "publicado": false
-  },
-  {
-    "tipo": "reel_avulso",
-    "tema": "Seu signo: pedindo desculpa",
-    "legenda": "Seu signo pedindo desculpa. Marca quem pede desculpa desse jeito e conta nos comentários como o seu signo faz as pazes. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
-    "quando": "2026-12-26T12:00:00-03:00",
-    "reel": "cards/reels/avulsos/signo-pedindo-desculpa.mp4",
-    "publicado": false
-  },
-  {
     "tipo": "carrossel",
     "tema": "Dinheiro",
     "parte": 2,
     "gancho": "O que fazer com o dinheiro na semana do Natal · parte 2",
-    "legenda": "Parte 2: dicas da semana no dinheiro para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem vai parcelar o presente. Perdeu a parte 1, de Áries a Virgem? Ela está aqui no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #astrologiafinanceira #meusignomeodeia",
+    "legenda": "Parte 2: dicas da semana no dinheiro para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem vai parcelar o presente. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #astrologiafinanceira #meusignomeodeia",
     "ceu": "Sol em Sagitário · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 22/12: Sol entra em Capricórnio; 24/12: lua cheia em Câncer; 26/12: Mercúrio entra em Capricórnio",
-    "quando": "2026-12-27T19:00:00-03:00",
+    "quando": "2026-12-23T19:00:00-03:00",
     "valido_ate": "2026-12-27T23:59:00-03:00",
     "slides": [
       {
@@ -332,6 +306,140 @@
   },
   {
     "tipo": "reel_avulso",
+    "tema": "Seu signo no Natal: no Natal",
+    "legenda": "Seu signo no grupo da família no Natal. Marca aquele parente que é igualzinho e conta nos comentários qual figurinha você mandou primeiro. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-24T21:00:00-03:00",
+    "reel": "cards/reels/avulsos/signo-natal-familia.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Família",
+    "parte": 1,
+    "gancho": "O que fazer com a família no Natal",
+    "legenda": "Dicas de Natal em família para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca aquele parente que precisa ler isso. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #natal #familia #meusignomeodeia",
+    "ceu": "Sol em Sagitário · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 22/12: Sol entra em Capricórnio; 24/12: lua cheia em Câncer; 26/12: Mercúrio entra em Capricórnio",
+    "quando": "2026-12-25T12:00:00-03:00",
+    "valido_ate": "2026-12-27T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Áries",
+        "frase": "Na ceia, perca a discussão de propósito. Ganhe {a sobremesa}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Touro",
+        "frase": "Chegue cedo e escolha seu lugar à mesa. É a única {vitória garantida}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Gêmeos",
+        "frase": "Mande o feliz Natal em um grupo só. Os outros 5 {descobrem sozinhos}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Câncer",
+        "frase": "Lua cheia em Câncer: pode chorar no brinde. Só não {antes de abrir o presente}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Leão",
+        "frase": "Não anuncie que vai lavar a louça pra família ouvir. {Lave e pronto}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Virgem",
+        "frase": "A tia guarda as sobras em 7 potes. Não corrija. {Respire e leve um}."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/020-familia-p1-01.png",
+      "cards/020-familia-p1-02.png",
+      "cards/020-familia-p1-03.png",
+      "cards/020-familia-p1-04.png",
+      "cards/020-familia-p1-05.png",
+      "cards/020-familia-p1-06.png",
+      "cards/020-familia-p1-07.png",
+      "cards/020-familia-p1-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Família",
+    "parte": 2,
+    "gancho": "O que fazer com a família no Natal · parte 2",
+    "legenda": "Parte 2: dicas de Natal em família para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca aquele parente que precisa ler isso. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #natal #familia #meusignomeodeia",
+    "ceu": "Sol em Sagitário · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 22/12: Sol entra em Capricórnio; 24/12: lua cheia em Câncer; 26/12: Mercúrio entra em Capricórnio",
+    "quando": "2026-12-25T19:00:00-03:00",
+    "valido_ate": "2026-12-27T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Libra",
+        "frase": "Escolha o lugar no sofá antes da ceia. Às 22h, indeciso {senta no chão}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Escorpião",
+        "frase": "A tia vai perguntar do namoro. Sorria e peça {mais um pedaço de bolo}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Sagitário",
+        "frase": "Sol entra em Capricórnio e pede calma: conte a piada do tio {uma vez só}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Capricórnio",
+        "frase": "Mercúrio entra em Capricórnio: planeje a ceia, mas sem {cronograma de 14 itens}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Aquário",
+        "frase": "Explique sua profissão ao tio uma vez. Na segunda, {mude de assunto}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Peixes",
+        "frase": "Chegue na hora marcada. O seu {já estou saindo} não engana mais ninguém."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/021-familia-p2-01.png",
+      "cards/021-familia-p2-02.png",
+      "cards/021-familia-p2-03.png",
+      "cards/021-familia-p2-04.png",
+      "cards/021-familia-p2-05.png",
+      "cards/021-familia-p2-06.png",
+      "cards/021-familia-p2-07.png",
+      "cards/021-familia-p2-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Seu signo: pedindo desculpa",
+    "legenda": "Seu signo pedindo desculpa. Marca quem pede desculpa desse jeito e conta nos comentários como o seu signo faz as pazes. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-26T12:00:00-03:00",
+    "reel": "cards/reels/avulsos/signo-pedindo-desculpa.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
     "tema": "Ranking cósmico: dezembro",
     "legenda": "Ranking cósmico: quem mais gasta em dezembro. O primeiro lugar leva o terceiro presente e ainda diz que foi uma escolha difícil. Marca aquele amigo que vai viver de miojo em janeiro e conta o seu signo nos comentários. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
     "quando": "2026-12-28T21:00:00-03:00",
@@ -351,9 +459,9 @@
     "tema": "Trabalho",
     "parte": 1,
     "gancho": "O que fazer no trabalho nesta semana morta",
-    "legenda": "Dicas da semana no trabalho para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca aquele colega que precisa desta dica. A parte 2, de Libra a Peixes, sai no dia 03/01. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signosnotrabalho #meusignomeodeia",
+    "legenda": "Dicas da semana no trabalho para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca aquele colega que precisa desta dica. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signosnotrabalho #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 30/12: lua cheia em Libra",
-    "quando": "2026-12-30T19:00:00-03:00",
+    "quando": "2026-12-30T12:00:00-03:00",
     "valido_ate": "2027-01-03T23:59:00-03:00",
     "slides": [
       {
@@ -406,41 +514,13 @@
     "publicado": false
   },
   {
-    "tipo": "reel_avulso",
-    "tema": "Culpa do zodíaco: ainda é do zodíaco",
-    "legenda": "Culpa do zodíaco, parte 2: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
-    "quando": "2026-12-31T12:00:00-03:00",
-    "reel": "cards/reels/avulsos/culpa-do-zodiaco-2.mp4",
-    "publicado": false
-  },
-  {
-    "tipo": "unico",
-    "tema": "Relacionamento",
-    "signo": "Escorpião",
-    "frase": "Ano novo e Lua em Escorpião. O ex vai mandar feliz ano. {Deixe no visto}.",
-    "legenda": "Escorpião, isso foi com você. Marca um Escorpião que precisa ver, e salva para lembrar. Quer a sua semana com o céu do seu mapa? Está no Decano, link na bio.\n\n#escorpiao #signos #astrologia #humorastral #meusignomeodeia",
-    "ceu": "Sol em Capricórnio · Lua em Escorpião (lua minguante) · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · hoje: Lua entra em Escorpião",
-    "quando": "2027-01-01T12:00:00-03:00",
-    "valido_ate": "2027-01-01T23:59:00-03:00",
-    "arquivo": "cards/017-relacionamento-escorpiao.png",
-    "publicado": false
-  },
-  {
-    "tipo": "reel_avulso",
-    "tema": "Ranking cósmico: responder",
-    "legenda": "Ranking cósmico: quem mais demora para responder mensagem. Marca aquele amigo que visualiza e some e conta nos comentários o seu tempo médio de resposta. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
-    "quando": "2027-01-02T21:00:00-03:00",
-    "reel": "cards/reels/avulsos/rank-demora-responder.mp4",
-    "publicado": false
-  },
-  {
     "tipo": "carrossel",
     "tema": "Trabalho",
     "parte": 2,
     "gancho": "O que fazer no trabalho nesta semana morta · parte 2",
-    "legenda": "Parte 2: dicas da semana no trabalho para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca aquele colega que precisa desta dica. Perdeu a parte 1, de Áries a Virgem? Ela está aqui no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signosnotrabalho #meusignomeodeia",
+    "legenda": "Parte 2: dicas da semana no trabalho para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca aquele colega que precisa desta dica. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signosnotrabalho #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 30/12: lua cheia em Libra",
-    "quando": "2027-01-03T19:00:00-03:00",
+    "quando": "2026-12-30T19:00:00-03:00",
     "valido_ate": "2027-01-03T23:59:00-03:00",
     "slides": [
       {
@@ -493,13 +573,147 @@
     "publicado": false
   },
   {
+    "tipo": "reel_avulso",
+    "tema": "Culpa do zodíaco: ainda é do zodíaco",
+    "legenda": "Culpa do zodíaco, parte 2: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2026-12-31T12:00:00-03:00",
+    "reel": "cards/reels/avulsos/culpa-do-zodiaco-2.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Ano novo",
+    "parte": 1,
+    "gancho": "O que fazer no ano novo",
+    "legenda": "Dicas de ano novo para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem vai começar a dieta no dia 2. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #anonovo #metas #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 30/12: lua cheia em Libra",
+    "quando": "2027-01-01T12:00:00-03:00",
+    "valido_ate": "2027-01-03T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Áries",
+        "frase": "Escreva só 3 metas pra 2027. A quarta fica {pra fevereiro}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Touro",
+        "frase": "Entre em janeiro sem comprar a academia anual. Teste a {semana grátis} primeiro."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Gêmeos",
+        "frase": "Escolha uma resolução e fique nela. Com 9 listas, {nenhuma vira hábito}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Câncer",
+        "frase": "Disciplina de janeiro começa cedo: durma antes da meia-noite. {Tente uma vez}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Leão",
+        "frase": "Não prometa mudar tudo em 1º de janeiro. Comece {pelo dia 2}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Virgem",
+        "frase": "A planilha de metas tem 40 linhas. Risque uma e {mande print}."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/022-ano-novo-p1-01.png",
+      "cards/022-ano-novo-p1-02.png",
+      "cards/022-ano-novo-p1-03.png",
+      "cards/022-ano-novo-p1-04.png",
+      "cards/022-ano-novo-p1-05.png",
+      "cards/022-ano-novo-p1-06.png",
+      "cards/022-ano-novo-p1-07.png",
+      "cards/022-ano-novo-p1-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Ano novo",
+    "parte": 2,
+    "gancho": "O que fazer no ano novo · parte 2",
+    "legenda": "Parte 2: dicas de ano novo para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem vai começar a dieta no dia 2. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #anonovo #metas #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 30/12: lua cheia em Libra",
+    "quando": "2027-01-01T19:00:00-03:00",
+    "valido_ate": "2027-01-03T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Libra",
+        "frase": "Na Lua cheia em Libra, decida onde passar a virada em até {3 minutos}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Escorpião",
+        "frase": "Feliz ano novo pro ex? Escreva, apague e {mande só pra mãe}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Sagitário",
+        "frase": "Planeje 1 viagem do ano. As outras 5 são {sonho de planilha}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Capricórnio",
+        "frase": "Sol em Capricórnio te deixa produtivo. Descanse até o dia 2. Prazo é {sugestão}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Aquário",
+        "frase": "A ideia do ano pode esperar. Hoje o plano é {fogos e sofá}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Peixes",
+        "frase": "Escreva a meta no papel. No celular, ela vira a {nota nº 412}."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/023-ano-novo-p2-01.png",
+      "cards/023-ano-novo-p2-02.png",
+      "cards/023-ano-novo-p2-03.png",
+      "cards/023-ano-novo-p2-04.png",
+      "cards/023-ano-novo-p2-05.png",
+      "cards/023-ano-novo-p2-06.png",
+      "cards/023-ano-novo-p2-07.png",
+      "cards/023-ano-novo-p2-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "reel_avulso",
+    "tema": "Ranking cósmico: responder",
+    "legenda": "Ranking cósmico: quem mais demora para responder mensagem. Marca aquele amigo que visualiza e some e conta nos comentários o seu tempo médio de resposta. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
+    "quando": "2027-01-02T21:00:00-03:00",
+    "reel": "cards/reels/avulsos/rank-demora-responder.mp4",
+    "publicado": false
+  },
+  {
     "tipo": "carrossel",
     "tema": "Amizade",
     "parte": 1,
     "gancho": "O que fazer com os amigos nesta semana",
-    "legenda": "Dicas da semana nas amizades para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca o grupo que vai se reconhecer. A parte 2, de Libra a Peixes, sai no dia 10/01. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signoseamizade #meusignomeodeia",
+    "legenda": "Dicas da semana nas amizades para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca o grupo que vai se reconhecer. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signoseamizade #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 07/01: Vênus entra em Sagitário; 07/01: lua minguante em Capricórnio",
-    "quando": "2027-01-06T19:00:00-03:00",
+    "quando": "2027-01-06T12:00:00-03:00",
     "valido_ate": "2027-01-10T23:59:00-03:00",
     "slides": [
       {
@@ -552,25 +766,13 @@
     "publicado": false
   },
   {
-    "tipo": "unico",
-    "tema": "Trabalho",
-    "signo": "Capricórnio",
-    "frase": "Lua nova em Capricórnio. Escreveu 12 metas pro ano. Cumpra {a primeira}.",
-    "legenda": "Capricórnio, isso foi com você. Marca um Capricórnio que precisa ver, e salva para lembrar. Quer a sua semana com o céu do seu mapa? Está no Decano, link na bio.\n\n#capricornio #signos #astrologia #humorastral #meusignomeodeia",
-    "ceu": "Sol em Capricórnio · Lua em Capricórnio (lua nova) · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos",
-    "quando": "2027-01-08T08:00:00-03:00",
-    "valido_ate": "2027-01-08T23:59:00-03:00",
-    "arquivo": "cards/018-trabalho-capricornio.png",
-    "publicado": false
-  },
-  {
     "tipo": "carrossel",
     "tema": "Amizade",
     "parte": 2,
     "gancho": "O que fazer com os amigos nesta semana · parte 2",
-    "legenda": "Parte 2: dicas da semana nas amizades para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca o grupo que vai se reconhecer. Perdeu a parte 1, de Áries a Virgem? Ela está aqui no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signoseamizade #meusignomeodeia",
+    "legenda": "Parte 2: dicas da semana nas amizades para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca o grupo que vai se reconhecer. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodasemana #signoseamizade #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 07/01: Vênus entra em Sagitário; 07/01: lua minguante em Capricórnio",
-    "quando": "2027-01-10T19:00:00-03:00",
+    "quando": "2027-01-06T19:00:00-03:00",
     "valido_ate": "2027-01-10T23:59:00-03:00",
     "slides": [
       {
@@ -624,12 +826,130 @@
   },
   {
     "tipo": "carrossel",
+    "tema": "Celular e redes",
+    "parte": 1,
+    "gancho": "O que fazer com o celular nesta semana",
+    "legenda": "Dicas da semana para o celular para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem demora uma semana para responder. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #redessociais #celular #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 07/01: Vênus entra em Sagitário; 07/01: lua minguante em Capricórnio",
+    "quando": "2027-01-08T12:00:00-03:00",
+    "valido_ate": "2027-01-10T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Áries",
+        "frase": "Poste o story antes de pensar. Se pensar, {apague em 40 minutos}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Touro",
+        "frase": "Responda a mensagem hoje. Os 11 dias de silêncio {já viraram clima}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Gêmeos",
+        "frase": "Silencie o grupo da família por 7 dias. Ninguém {vai notar}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Câncer",
+        "frase": "Vênus entra em Sagitário: só curta foto de 2019 se {souber explicar}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Leão",
+        "frase": "Escolha 1 rede e fique nela. Com 6 contas, {nenhuma tem plateia}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Virgem",
+        "frase": "Não mande print sem avisar. Diga antes: {tenho um print}."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/024-celular-e-redes-p1-01.png",
+      "cards/024-celular-e-redes-p1-02.png",
+      "cards/024-celular-e-redes-p1-03.png",
+      "cards/024-celular-e-redes-p1-04.png",
+      "cards/024-celular-e-redes-p1-05.png",
+      "cards/024-celular-e-redes-p1-06.png",
+      "cards/024-celular-e-redes-p1-07.png",
+      "cards/024-celular-e-redes-p1-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Celular e redes",
+    "parte": 2,
+    "gancho": "O que fazer com o celular nesta semana · parte 2",
+    "legenda": "Parte 2: dicas da semana para o celular para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem demora uma semana para responder. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #redessociais #celular #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 07/01: Vênus entra em Sagitário; 07/01: lua minguante em Capricórnio",
+    "quando": "2027-01-08T19:00:00-03:00",
+    "valido_ate": "2027-01-10T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Libra",
+        "frase": "Lua minguante em Capricórnio: limpe a galeria. São {4 mil fotos de nuvem}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Escorpião",
+        "frase": "Não abra o perfil dele às 3h. O algoritmo {já entendeu o recado}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Sagitário",
+        "frase": "Mande áudio de até 2 minutos. O de 9 vira {podcast sem patrocínio}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Capricórnio",
+        "frase": "Carregue o celular até 100%. Viver com {3% é estilo de vida}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Aquário",
+        "frase": "Responda de verdade. Reagir com emoji a textão é só {intenção}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Peixes",
+        "frase": "Atualize o celular hoje. As {342 atualizações} pendentes não somem sozinhas."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/025-celular-e-redes-p2-01.png",
+      "cards/025-celular-e-redes-p2-02.png",
+      "cards/025-celular-e-redes-p2-03.png",
+      "cards/025-celular-e-redes-p2-04.png",
+      "cards/025-celular-e-redes-p2-05.png",
+      "cards/025-celular-e-redes-p2-06.png",
+      "cards/025-celular-e-redes-p2-07.png",
+      "cards/025-celular-e-redes-p2-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
     "tema": "Relacionamento",
     "parte": 1,
     "gancho": "O que fazer no amor nesta semana",
-    "legenda": "Dicas da semana no amor para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem precisa ler isso antes de mandar mensagem. A parte 2, de Libra a Peixes, sai no dia 17/01. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodoamor #signosenamoro #meusignomeodeia",
+    "legenda": "Dicas da semana no amor para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca quem precisa ler isso antes de mandar mensagem. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodoamor #signosenamoro #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Marte retrógrado em Virgem; Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 11/01: Marte fica retrógrado em Virgem; 13/01: Mercúrio entra em Aquário; 15/01: lua nova em Áries",
-    "quando": "2027-01-13T19:00:00-03:00",
+    "quando": "2027-01-13T12:00:00-03:00",
     "valido_ate": "2027-01-17T23:59:00-03:00",
     "slides": [
       {
@@ -682,25 +1002,13 @@
     "publicado": false
   },
   {
-    "tipo": "unico",
-    "tema": "Trabalho",
-    "signo": "Áries",
-    "frase": "Lua nova em Áries. Vai querer recomeçar tudo hoje. {Comece pelo banho}.",
-    "legenda": "Áries, isso foi com você. Marca um Áries que precisa ver, e salva para lembrar. Quer a sua semana com o céu do seu mapa? Está no Decano, link na bio.\n\n#aries #signos #astrologia #humorastral #meusignomeodeia",
-    "ceu": "Sol em Capricórnio · Lua em Áries (lua crescente) · Marte retrógrado em Virgem; Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · hoje: lua nova em Áries",
-    "quando": "2027-01-15T12:00:00-03:00",
-    "valido_ate": "2027-01-15T23:59:00-03:00",
-    "arquivo": "cards/019-trabalho-aries.png",
-    "publicado": false
-  },
-  {
     "tipo": "carrossel",
     "tema": "Relacionamento",
     "parte": 2,
     "gancho": "O que fazer no amor nesta semana · parte 2",
-    "legenda": "Parte 2: dicas da semana no amor para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem precisa ler isso antes de mandar mensagem. Perdeu a parte 1, de Áries a Virgem? Ela está aqui no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodoamor #signosenamoro #meusignomeodeia",
+    "legenda": "Parte 2: dicas da semana no amor para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca quem precisa ler isso antes de mandar mensagem. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #horoscopodoamor #signosenamoro #meusignomeodeia",
     "ceu": "Sol em Capricórnio · Marte retrógrado em Virgem; Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 11/01: Marte fica retrógrado em Virgem; 13/01: Mercúrio entra em Aquário; 15/01: lua nova em Áries",
-    "quando": "2027-01-17T19:00:00-03:00",
+    "quando": "2027-01-13T19:00:00-03:00",
     "valido_ate": "2027-01-17T23:59:00-03:00",
     "slides": [
       {
@@ -749,6 +1057,124 @@
       "cards/016-relacionamento-p2-06.png",
       "cards/016-relacionamento-p2-07.png",
       "cards/016-relacionamento-p2-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Viagem e férias",
+    "parte": 1,
+    "gancho": "O que fazer com as férias nesta semana",
+    "legenda": "Dicas da semana para as férias para Áries, Touro, Gêmeos, Câncer, Leão e Virgem. Salva para consultar durante a semana e marca o amigo que nunca confirma a viagem. A parte 2, de Libra a Peixes, sai hoje às 19h. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #ferias #viagem #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Marte retrógrado em Virgem; Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 11/01: Marte fica retrógrado em Virgem; 13/01: Mercúrio entra em Aquário; 15/01: lua nova em Áries",
+    "quando": "2027-01-15T12:00:00-03:00",
+    "valido_ate": "2027-01-17T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Áries",
+        "frase": "Lua nova em Áries: compre a passagem hoje. Fingir que vai é {plano}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Touro",
+        "frase": "Faça a mala em 1 dia. Com 3 dias, você {leva a casa}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Gêmeos",
+        "frase": "Confira o horário do voo. Com Mercúrio entrando em Aquário, o de {ontem} não vale."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Câncer",
+        "frase": "Divida o roteiro com o grupo. Planilha solo vira {viagem de uma pessoa}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Leão",
+        "frase": "Não faça roteiro de 14 atrações por dia. Parar pra {rir} também é turismo."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Virgem",
+        "frase": "Marte retrógrado em Virgem: confira o passaporte agora. A {validade} não perdoa."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/026-viagem-e-ferias-p1-01.png",
+      "cards/026-viagem-e-ferias-p1-02.png",
+      "cards/026-viagem-e-ferias-p1-03.png",
+      "cards/026-viagem-e-ferias-p1-04.png",
+      "cards/026-viagem-e-ferias-p1-05.png",
+      "cards/026-viagem-e-ferias-p1-06.png",
+      "cards/026-viagem-e-ferias-p1-07.png",
+      "cards/026-viagem-e-ferias-p1-08.png"
+    ],
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Viagem e férias",
+    "parte": 2,
+    "gancho": "O que fazer com as férias nesta semana · parte 2",
+    "legenda": "Parte 2: dicas da semana para as férias para Libra, Escorpião, Sagitário, Capricórnio, Aquário e Peixes. Salva para consultar durante a semana e marca o amigo que nunca confirma a viagem. Perdeu a parte 1, de Áries a Virgem? Ela saiu hoje no perfil. O mapa completo está no Decano, link na bio.\n\n#signos #astrologia #ferias #viagem #meusignomeodeia",
+    "ceu": "Sol em Capricórnio · Marte retrógrado em Virgem; Júpiter retrógrado em Leão; Urano retrógrado em Gêmeos · na semana — 11/01: Marte fica retrógrado em Virgem; 13/01: Mercúrio entra em Aquário; 15/01: lua nova em Áries",
+    "quando": "2027-01-15T19:00:00-03:00",
+    "valido_ate": "2027-01-17T23:59:00-03:00",
+    "slides": [
+      {
+        "tipo": "capa"
+      },
+      {
+        "tipo": "signo",
+        "signo": "Libra",
+        "frase": "Escolha o destino em 1 conversa. Com 7 opções, o grupo {fica em casa}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Escorpião",
+        "frase": "Combine quem paga o quê antes de embarcar. Briga de {conta} faz escala."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Sagitário",
+        "frase": "Reserve o hotel hoje. O preço de amanhã {já sabe disso}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Capricórnio",
+        "frase": "Sol em Capricórnio: tire as férias de verdade. E-mail na praia {não conta}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Aquário",
+        "frase": "Leve um casaco, mesmo no verão. A mala {sabe mais que você}."
+      },
+      {
+        "tipo": "signo",
+        "signo": "Peixes",
+        "frase": "Saia do hotel pelo menos uma vez. As fotos do quarto {já foram tiradas}."
+      },
+      {
+        "tipo": "chamada"
+      }
+    ],
+    "arquivos": [
+      "cards/027-viagem-e-ferias-p2-01.png",
+      "cards/027-viagem-e-ferias-p2-02.png",
+      "cards/027-viagem-e-ferias-p2-03.png",
+      "cards/027-viagem-e-ferias-p2-04.png",
+      "cards/027-viagem-e-ferias-p2-05.png",
+      "cards/027-viagem-e-ferias-p2-06.png",
+      "cards/027-viagem-e-ferias-p2-07.png",
+      "cards/027-viagem-e-ferias-p2-08.png"
     ],
     "publicado": false
   }

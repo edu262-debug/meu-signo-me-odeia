@@ -26,8 +26,9 @@ Toda frase precisa usar pelo menos uma. De preferência duas.
 
 ## Os dois formatos
 
-**Carrossel temático** (quarta e domingo) é o formato principal: um tema por
-semana e os doze signos falando dele, em dois posts — seis signos cada. Oito
+**Carrossel temático** (quarta e sexta) é o único formato: um tema por dia de
+postagem e os doze signos falando dele, em dois posts no mesmo dia (12h e 19h) —
+seis signos cada. Oito
 slides: capa com o tema e o gancho, um slide por signo e um slide de chamada
 para o Decano. Um signo por slide é o que faz a pessoa mandar o próprio para
 o story. O Instagram aceita no máximo dez imagens por carrossel.
@@ -45,8 +46,8 @@ pedir opinião a 6 pessoas. A {sua} já basta." Compare com a cena que
 reprovamos: "Pediu opinião pra 6 pessoas. Fez do jeito que já ia fazer." —
 engraçada, mas não orienta nada.
 
-**Card solto** (sexta) é um signo só, no formato de dica descrito abaixo.
-Serve para intercalar e para reagir ao que está no céu naquele dia.
+**Card solto** não é mais publicado: todo post de feed é carrossel temático.
+Os Reels avulsos intercalam nos outros dias.
 
 ## O formato: dica da semana, não frase solta
 
