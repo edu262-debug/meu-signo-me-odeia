@@ -302,7 +302,8 @@
       "cards/010-dinheiro-p2-07.png",
       "cards/010-dinheiro-p2-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/010-dinheiro-p2.mp4"
   },
   {
     "tipo": "reel_avulso",
@@ -369,7 +370,8 @@
       "cards/020-familia-p1-07.png",
       "cards/020-familia-p1-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/020-familia-p1.mp4"
   },
   {
     "tipo": "carrossel",
