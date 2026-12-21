@@ -140,7 +140,8 @@ def main() -> None:
     if not chave:
         sys.exit("Fila abaixo do minimo e falta ANTHROPIC_API_KEY no ambiente.")
 
-    vagas = proximas_vagas(config, faltam, ultimo_horario(fila, config))
+    # Cada vaga de carrossel rende duas partes (12h e 19h do mesmo dia).
+    vagas = proximas_vagas(config, max(1, (faltam + 1) // 2), ultimo_horario(fila, config))
     editorial = EDITORIAL.read_text(encoding="utf-8")
     cliente = anthropic.Anthropic(api_key=chave)
 
@@ -157,15 +158,15 @@ def main() -> None:
 
     novos = []
     proximo = len(fila) + 1
-    # Um tema por semana, atravessando as duas vagas de carrossel: a primeira
-    # leva Aries a Virgem, a segunda leva Libra a Peixes.
+    # Um tema por vaga de carrossel: a parte 1 leva Aries a Virgem, a parte 2
+    # leva Libra a Peixes, as duas no mesmo dia.
     por_semana: dict = {}
 
     for data, tipo in vagas:
         segunda, fim_semana = semana_de(data)
 
         if tipo == "carrossel":
-            chave = segunda.date()
+            chave = data.date()
             if chave not in por_semana:
                 tema = disponiveis[len(por_semana) % len(disponiveis)]
                 ceu = resumo_semana(segunda.date())
@@ -198,26 +199,26 @@ def main() -> None:
                 ja_usados += list(dados["frases"].values())
 
             lote = por_semana[chave]
-            if lote["parte"] >= 2:
-                continue
-            metade = SIGNOS[:6] if lote["parte"] == 0 else SIGNOS[6:]
-            parte = lote["parte"] + 1
-            lote["parte"] = parte
-
-            slides = montar_slides(lote["frases"], metade)
-            gancho = lote["gancho"] if parte == 1 else f"{lote['gancho']} · parte 2"
-            novos.append({
-                "tipo": "carrossel", "tema": lote["tema"], "parte": parte,
-                "gancho": gancho, "legenda": lote["legenda"], "ceu": lote["ceu"],
-                "quando": data.isoformat(), "valido_ate": fim_semana.isoformat(),
-                "slides": slides,
-                "arquivos": [f"cards/{proximo:03d}-{slug(lote['tema'])}-p{parte}-{n:02d}.png"
-                             for n in range(1, len(slides) + 1)],
-                "publicado": False,
-            })
-            proximo += 1
-            print(f"  {data:%d/%m} carrossel {lote['tema']} parte {parte}: "
-                  f"{metade[0]} a {metade[-1]}")
+            # As duas partes saem no mesmo dia: Aries a Virgem as 12h, Libra a
+            # Peixes as 19h. O robo so publica o item mais recente que venceu,
+            # entao as partes precisam de horas diferentes.
+            for parte, metade, hora in ((1, SIGNOS[:6], 12), (2, SIGNOS[6:], 19)):
+                slides = montar_slides(lote["frases"], metade)
+                gancho = lote["gancho"] if parte == 1 else f"{lote['gancho']} · parte 2"
+                horario = data.replace(hour=hora, minute=0, second=0, microsecond=0)
+                legenda = lote["legenda"]
+                novos.append({
+                    "tipo": "carrossel", "tema": lote["tema"], "parte": parte,
+                    "gancho": gancho, "legenda": legenda, "ceu": lote["ceu"],
+                    "quando": horario.isoformat(), "valido_ate": fim_semana.isoformat(),
+                    "slides": slides,
+                    "arquivos": [f"cards/{proximo:03d}-{slug(lote['tema'])}-p{parte}-{n:02d}.png"
+                                 for n in range(1, len(slides) + 1)],
+                    "publicado": False,
+                })
+                proximo += 1
+                print(f"  {data:%d/%m} {hora}h carrossel {lote['tema']} parte {parte}: "
+                      f"{metade[0]} a {metade[-1]}")
 
         else:
             tema = random.choice(config["temas"])
