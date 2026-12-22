@@ -445,6 +445,26 @@
     "publicado": false
   },
   {
+    "tipo": "carrossel",
+    "tema": "Carreira",
+    "parte": 0,
+    "gancho": "Os 5 signos com mais sucesso profissional em 2027",
+    "legenda": "Os 5 signos com mais sucesso profissional em 2027 💼\nJúpiter muda de signo em 26 de julho e o eclipse total de 2 de agosto cai em Leão. Veja se o seu signo está na lista e quem fica de olho. Salve para consultar em 2027 e marque quem precisa ler.\nA matéria completa está no Decano, link na bio.\n\n#signos #astrologia #previsoes2027 #horoscopo2027 #meusignomeodeia",
+    "quando": "2026-12-27T19:00:00-03:00",
+    "manual": true,
+    "arquivo": "cards/rank-2027-carreira-01.png",
+    "arquivos": [
+      "cards/rank-2027-carreira-01.png",
+      "cards/rank-2027-carreira-02.png",
+      "cards/rank-2027-carreira-03.png",
+      "cards/rank-2027-carreira-04.png",
+      "cards/rank-2027-carreira-05.png",
+      "cards/rank-2027-carreira-06.png",
+      "cards/rank-2027-carreira-07.png"
+    ],
+    "publicado": false
+  },
+  {
     "tipo": "reel_avulso",
     "tema": "Ranking cósmico: dezembro",
     "legenda": "Ranking cósmico: quem mais gasta em dezembro. O primeiro lugar leva o terceiro presente e ainda diz que foi uma escolha difícil. Marca aquele amigo que vai viver de miojo em janeiro e conta o seu signo nos comentários. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
@@ -458,6 +478,26 @@
     "legenda": "Ranking cósmico: quem some quando o rolê é confirmado. O primeiro lugar confirmou para dois e foi a nenhum. Marca aquele amigo que nunca aparece e conta nos comentários qual é o seu signo. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
     "quando": "2026-12-29T12:00:00-03:00",
     "reel": "cards/reels/avulsos/rank-some-role.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Amor",
+    "parte": 0,
+    "gancho": "Os 5 signos com mais movimento no amor em 2027",
+    "legenda": "Os 5 signos com mais movimento no amor em 2027 ❤️\nJúpiter passa pelas casas do amor e das parcerias, e o eclipse total de agosto reforça o setor do romance de Áries. O seu signo está aqui? Marque a pessoa que precisa ouvir isso.\nA matéria completa está no Decano, link na bio.\n\n#signos #astrologia #horoscopodoamor #previsoes2027 #meusignomeodeia",
+    "quando": "2026-12-29T19:00:00-03:00",
+    "manual": true,
+    "arquivo": "cards/rank-2027-amor-01.png",
+    "arquivos": [
+      "cards/rank-2027-amor-01.png",
+      "cards/rank-2027-amor-02.png",
+      "cards/rank-2027-amor-03.png",
+      "cards/rank-2027-amor-04.png",
+      "cards/rank-2027-amor-05.png",
+      "cards/rank-2027-amor-06.png",
+      "cards/rank-2027-amor-07.png"
+    ],
     "publicado": false
   },
   {
@@ -584,6 +624,25 @@
     "legenda": "Culpa do zodíaco, parte 2: tudo que deu errado tem um responsável, e não é você. Conta nos comentários qual desculpa astral é a sua. #signos #astrologia #memedesigno #humorastral #meusignomeodeia",
     "quando": "2026-12-31T12:00:00-03:00",
     "reel": "cards/reels/avulsos/culpa-do-zodiaco-2.mp4",
+    "publicado": false
+  },
+  {
+    "tipo": "carrossel",
+    "tema": "Dinheiro",
+    "parte": 0,
+    "gancho": "Os signos com mais chance de crescer no dinheiro em 2027",
+    "legenda": "Os signos com mais chance de crescer no dinheiro em 2027 💰\nJúpiter passa pela casa do dinheiro de Câncer e de Leão. Tem também os signos que precisam de cautela. Leitura simbólica, não é recomendação de investimento.\nA matéria completa está no Decano, link na bio.\n\n#signos #astrologia #previsoes2027 #horoscopo2027 #meusignomeodeia",
+    "quando": "2026-12-31T19:00:00-03:00",
+    "manual": true,
+    "arquivo": "cards/rank-2027-dinheiro-01.png",
+    "arquivos": [
+      "cards/rank-2027-dinheiro-01.png",
+      "cards/rank-2027-dinheiro-02.png",
+      "cards/rank-2027-dinheiro-03.png",
+      "cards/rank-2027-dinheiro-04.png",
+      "cards/rank-2027-dinheiro-05.png",
+      "cards/rank-2027-dinheiro-06.png"
+    ],
     "publicado": false
   },
   {
