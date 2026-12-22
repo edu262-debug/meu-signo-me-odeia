@@ -134,7 +134,10 @@ def enviar_reel(config: dict, ig_id: str, token: str, item: dict, legenda: str) 
         raise RuntimeError(f"video inacessivel (HTTP {cab.status_code}): {url}")
     container = criar_container(ig_id, token, {
         "media_type": "REELS", "video_url": url,
-        "caption": legenda, "share_to_feed": "true"})
+        "caption": legenda, "share_to_feed": "true",
+        # o primeiro quadro dos videos e so ceu escuro; aos 2,5 s o titulo ja
+        # esta na tela, e e esse quadro que vira a capa na grade do perfil
+        "thumb_offset": str(item.get("capa_ms", 2500))})
     limite = time.time() + 420
     while time.time() < limite:
         s = requests.get(f"{API}/{container}", params={
