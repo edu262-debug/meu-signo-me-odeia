@@ -246,8 +246,11 @@
       "cards/009-dinheiro-p1-07.png",
       "cards/009-dinheiro-p1-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/009-dinheiro-p1.mp4"
+    "publicado": true,
+    "reel": "cards/reels/009-dinheiro-p1.mp4",
+    "resultado": "17926405275463183",
+    "publicado_em": "2026-12-23T14:44:21.622485-03:00",
+    "reel_resultado": "18115863074350179"
   },
   {
     "tipo": "carrossel",
