@@ -382,8 +382,11 @@
       "cards/020-familia-p1-07.png",
       "cards/020-familia-p1-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/020-familia-p1.mp4"
+    "publicado": true,
+    "reel": "cards/reels/020-familia-p1.mp4",
+    "resultado": "18159849850529507",
+    "publicado_em": "2026-12-25T13:27:15.869991-03:00",
+    "reel_resultado": "18165637360506700"
   },
   {
     "tipo": "carrossel",
