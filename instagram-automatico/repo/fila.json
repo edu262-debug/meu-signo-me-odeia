@@ -445,7 +445,9 @@
       "cards/021-familia-p2-07.png",
       "cards/021-familia-p2-08.png"
     ],
-    "publicado": false
+    "publicado": true,
+    "resultado": "17922655764555695",
+    "publicado_em": "2026-12-25T22:30:27.100592-03:00"
   },
   {
     "tipo": "reel_avulso",
