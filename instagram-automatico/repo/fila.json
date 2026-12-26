@@ -570,7 +570,8 @@
       "cards/011-trabalho-p1-07.png",
       "cards/011-trabalho-p1-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/011-trabalho-p1.mp4"
   },
   {
     "tipo": "carrossel",
@@ -629,7 +630,8 @@
       "cards/012-trabalho-p2-07.png",
       "cards/012-trabalho-p2-08.png"
     ],
-    "publicado": false
+    "publicado": false,
+    "reel": "cards/reels/012-trabalho-p2.mp4"
   },
   {
     "tipo": "reel_avulso",
