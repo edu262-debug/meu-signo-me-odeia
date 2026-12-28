@@ -477,7 +477,9 @@
       "cards/rank-2027-carreira-06.png",
       "cards/rank-2027-carreira-07.png"
     ],
-    "publicado": false
+    "publicado": true,
+    "resultado": "17904634260611183",
+    "publicado_em": "2026-12-27T21:07:29.534981-03:00"
   },
   {
     "tipo": "reel_avulso",
