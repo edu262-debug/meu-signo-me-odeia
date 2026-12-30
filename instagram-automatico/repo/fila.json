@@ -580,8 +580,11 @@
       "cards/011-trabalho-p1-07.png",
       "cards/011-trabalho-p1-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/011-trabalho-p1.mp4"
+    "publicado": true,
+    "reel": "cards/reels/011-trabalho-p1.mp4",
+    "resultado": "18138710914689405",
+    "publicado_em": "2026-12-30T14:52:47.824105-03:00",
+    "reel_resultado": "18139756636742721"
   },
   {
     "tipo": "carrossel",
