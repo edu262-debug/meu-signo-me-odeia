@@ -643,8 +643,11 @@
       "cards/012-trabalho-p2-07.png",
       "cards/012-trabalho-p2-08.png"
     ],
-    "publicado": false,
-    "reel": "cards/reels/012-trabalho-p2.mp4"
+    "publicado": true,
+    "reel": "cards/reels/012-trabalho-p2.mp4",
+    "resultado": "18227087074341660",
+    "publicado_em": "2026-12-30T20:15:36.335835-03:00",
+    "reel_resultado": "18031422644941184"
   },
   {
     "tipo": "reel_avulso",
