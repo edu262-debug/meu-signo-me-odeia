@@ -798,7 +798,9 @@
       "cards/023-ano-novo-p2-07.png",
       "cards/023-ano-novo-p2-08.png"
     ],
-    "publicado": false
+    "publicado": true,
+    "resultado": "18196122553418869",
+    "publicado_em": "2027-01-01T19:23:52.278084-03:00"
   },
   {
     "tipo": "reel_avulso",
