@@ -737,7 +737,9 @@
       "cards/022-ano-novo-p1-07.png",
       "cards/022-ano-novo-p1-08.png"
     ],
-    "publicado": false
+    "publicado": true,
+    "resultado": "18109090301666048",
+    "publicado_em": "2027-01-01T13:20:44.721206-03:00"
   },
   {
     "tipo": "carrossel",
