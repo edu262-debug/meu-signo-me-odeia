@@ -676,7 +676,9 @@
       "cards/rank-2027-dinheiro-05.png",
       "cards/rank-2027-dinheiro-06.png"
     ],
-    "publicado": false
+    "publicado": true,
+    "resultado": "17926484544459817",
+    "publicado_em": "2026-12-31T21:54:09.716226-03:00"
   },
   {
     "tipo": "carrossel",
